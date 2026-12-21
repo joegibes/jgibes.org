@@ -1,0 +1,18 @@
+{
+  "name": "jgibes-org",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal site for Joe Gibes (jgibes.org), hosted on Cloudflare Workers with Static Assets.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "dns:cleanup:dry": "node scripts/remove-mackinac-dns.mjs",
+    "dns:cleanup:apply": "node scripts/remove-mackinac-dns.mjs --apply"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250101.0",
+    "typescript": "^5.8.2",
+    "wrangler": "^4.176.2"
+  }
+}

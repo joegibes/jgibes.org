@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Wrangler / Cloudflare
+.wrangler/
+.dev.vars
+chat/.dev.vars
+*.local
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+!chat/.dev.vars.example
+
+# Build outputs
+dist/
+build/
+.cache/
+
+# Test & verification artifacts
+coverage/
+test-results/
+playwright-report/
+.verify-screenshots/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log

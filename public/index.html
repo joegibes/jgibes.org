@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#090a0d" />
+    <title>Joe Gibes</title>
+    <meta
+      name="description"
+      content="Joe Gibes, based in Michigan. Personal web tools, hardware experiments, and applied software on jgibes.org."
+    />
+    <link rel="canonical" href="https://jgibes.org/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="/">jgibes.org</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#surfaces">Surfaces</a>
+          <a href="#projects">Projects</a>
+          <a
+            href="https://github.com/joegibes"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="content" class="shell">
+      <section class="masthead" aria-labelledby="masthead-title">
+        <h1 id="masthead-title">Joe Gibes</h1>
+        <p class="intro">
+          Based in Michigan, building web tools, hardware experiments, and
+          applied software. This page is a quiet directory for personal services
+          hosted on <span class="mono-inline">jgibes.org</span> and selected
+          repositories.
+        </p>
+      </section>
+
+      <div class="filter-bar" id="filter-bar" hidden>
+        <label class="sr-only" for="index-filter">Filter surfaces and projects</label>
+        <input
+          id="index-filter"
+          class="filter-input"
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Filter by title, description, or host"
+        />
+        <span class="filter-status" id="filter-status" aria-live="polite"></span>
+        <button class="filter-clear" id="filter-close" type="button">
+          Clear
+        </button>
+      </div>
+
+      <section
+        class="index-section"
+        id="surfaces"
+        aria-labelledby="surfaces-heading"
+        data-section-group="surfaces"
+      >
+        <div class="section-head">
+          <h2 id="surfaces-heading">Surfaces</h2>
+        </div>
+
+        <!-- Append new jgibes.org subdomains as <li> items below. -->
+        <ul class="index-list">
+          <li
+            class="index-row"
+            data-index-item
+            data-search="chat.jgibes.org personal openrouter chat workspace streaming cost telemetry model comparison"
+          >
+            <a
+              class="row-primary"
+              href="https://chat.jgibes.org"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="row-copy">
+                <span class="row-title">Chat workspace</span>
+                <span class="row-desc">
+                  Personal OpenRouter chat workspace with streaming responses,
+                  live cost telemetry, and side-by-side model comparison.
+                </span>
+              </span>
+              <span class="row-meta">
+                <span class="row-host">chat.jgibes.org</span>
+                <span class="row-arrow" aria-hidden="true">&#8599;</span>
+              </span>
+            </a>
+          </li>
+
+          <li
+            class="index-row index-row--with-secondary"
+            data-index-item
+            data-search="snodrift.jgibes.org rally spectator schedule stage map field tools snodrift 2026 github"
+          >
+            <a
+              class="row-primary"
+              href="https://snodrift.jgibes.org"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="row-copy">
+                <span class="row-title">Sno*Drift</span>
+                <span class="row-desc">
+                  Rally spectator schedule, stage map, and field tools for
+                  Sno*Drift 2026.
+                </span>
+              </span>
+              <span class="row-meta">
+                <span class="row-host">snodrift.jgibes.org</span>
+                <span class="row-arrow" aria-hidden="true">&#8599;</span>
+              </span>
+            </a>
+            <div class="row-secondary">
+              <a
+                class="secondary-link"
+                href="https://github.com/joegibes/snodrift"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Source: joegibes/snodrift
+              </a>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section
+        class="index-section"
+        id="projects"
+        aria-labelledby="projects-heading"
+        data-section-group="projects"
+      >
+        <div class="section-head">
+          <h2 id="projects-heading">Selected projects</h2>
+        </div>
+
+        <ul class="index-list">
+          <li
+            class="index-row"
+            data-index-item
+            data-search="material 3 expressive skill m3-skill agent skill dark-surface component reference material design web"
+          >
+            <a
+              class="row-primary"
+              href="https://github.com/joegibes/m3-skill"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="row-copy">
+                <span class="row-title">Material 3 Expressive Skill</span>
+                <span class="row-desc">
+                  Agent skill and dark-surface component reference for Material
+                  Design 3 Expressive on the web.
+                </span>
+              </span>
+              <span class="row-meta">
+                <span class="row-host">joegibes/m3-skill</span>
+                <span class="row-arrow" aria-hidden="true">&#8599;</span>
+              </span>
+            </a>
+          </li>
+
+          <li
+            class="index-row"
+            data-index-item
+            data-search="earth curve spherical geometry layered-atmosphere refraction calculator hidden horizon height"
+          >
+            <a
+              class="row-primary"
+              href="https://github.com/joegibes"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="row-copy">
+                <span class="row-title">Earth Curve</span>
+                <span class="row-desc">
+                  Mobile-first spherical geometry and layered-atmosphere
+                  refraction calculator for hidden horizon height.
+                </span>
+              </span>
+              <span class="row-meta">
+                <span class="row-host">github.com/joegibes</span>
+                <span class="row-arrow" aria-hidden="true">&#8599;</span>
+              </span>
+            </a>
+          </li>
+
+          <li
+            class="index-row"
+            data-index-item
+            data-search="glasgow index analyzer multi-night resmed pap flow analysis trend tracking"
+          >
+            <a
+              class="row-primary"
+              href="https://github.com/joegibes/Multi-Night-Glasgow-Index-Analyzer"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="row-copy">
+                <span class="row-title">Glasgow Index Analyzer</span>
+                <span class="row-desc">
+                  Multi-night ResMed PAP flow analysis and Glasgow Index trend
+                  tracking.
+                </span>
+              </span>
+              <span class="row-meta">
+                <span class="row-host">joegibes/Multi-Night-Glasgow-Index-Analyzer</span>
+                <span class="row-arrow" aria-hidden="true">&#8599;</span>
+              </span>
+            </a>
+          </li>
+
+          <li
+            class="index-row"
+            data-index-item
+            data-search="grocery api skill jg-grocery-api product search live pricing stock checks aisle-grouped shopping lists"
+          >
+            <a
+              class="row-primary"
+              href="https://github.com/joegibes/jg-grocery-api"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="row-copy">
+                <span class="row-title">Grocery API Skill</span>
+                <span class="row-desc">
+                  Product search, live pricing, stock checks, and aisle-grouped
+                  shopping lists.
+                </span>
+              </span>
+              <span class="row-meta">
+                <span class="row-host">joegibes/jg-grocery-api</span>
+                <span class="row-arrow" aria-hidden="true">&#8599;</span>
+              </span>
+            </a>
+          </li>
+
+          <li
+            class="index-row"
+            data-index-item
+            data-search="exhaust noise 1d acoustic simulation experiments pipe resonance"
+          >
+            <a
+              class="row-primary"
+              href="https://github.com/joegibes/exhaust-noise"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="row-copy">
+                <span class="row-title">Exhaust Noise</span>
+                <span class="row-desc">
+                  1D acoustic simulation experiments for exhaust pipe resonance.
+                </span>
+              </span>
+              <span class="row-meta">
+                <span class="row-host">joegibes/exhaust-noise</span>
+                <span class="row-arrow" aria-hidden="true">&#8599;</span>
+              </span>
+            </a>
+          </li>
+
+          <li
+            class="index-row"
+            data-index-item
+            data-search="honda diagnostic tool honda-tool hardware protocol exploration hds him diagnostics"
+          >
+            <a
+              class="row-primary"
+              href="https://github.com/joegibes/honda-tool"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="row-copy">
+                <span class="row-title">Honda Diagnostic Tool</span>
+                <span class="row-desc">
+                  Hardware and protocol exploration for Honda HDS and HIM
+                  diagnostics.
+                </span>
+              </span>
+              <span class="row-meta">
+                <span class="row-host">joegibes/honda-tool</span>
+                <span class="row-arrow" aria-hidden="true">&#8599;</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <p class="empty-state" id="empty-state" hidden>
+        No matching entries. Press Escape to show the full index.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <div class="footer-colophon">
+          <span class="mono-inline">jgibes.org</span>
+          <span class="footer-sep" aria-hidden="true">&middot;</span>
+          <span>Michigan</span>
+        </div>
+
+        <div class="footer-actions">
+          <button
+            class="footer-trigger"
+            id="filter-toggle"
+            type="button"
+            aria-controls="filter-bar"
+            aria-expanded="false"
+          >
+            <span class="mono-inline">/</span> filter
+          </button>
+          <span class="footer-hint" aria-hidden="true">
+            <span class="mono-inline">j</span>/<span class="mono-inline">k</span>
+            navigate
+          </span>
+          <a
+            href="https://github.com/joegibes"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            github.com/joegibes
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
