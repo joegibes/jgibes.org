@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MN82 owner’s guide</title>
+<meta name="description" content="Guide to the MN82 1/12 RC Land Cruiser: specs, best-value upgrades, transmitters, maintenance, parts, bigger batteries and USB-C chargers.">
+<link rel="canonical" href="https://jgibes.org/mn82/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@600;800&family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12160e);--ink:light-dark(#14180f,#eef3e6);--soft:light-dark(#4c5444,#b4bda8);--line:light-dark(#cfd6c5,#38412e);--tint:light-dark(#eff8e4,#1d2616);--red:light-dark(#8a1c30,#ff9aa9);--lime:#b2e583}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+h1,h2,h3{font-family:Besley,Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800;max-width:19ch}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:800;margin-bottom:12px}
+h3{font-size:20px;font-weight:600;line-height:1.25;margin-bottom:6px}
+p{max-width:68ch;margin:0 0 14px}
+a{color:var(--red);font-weight:600;text-underline-offset:3px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.hero{background:var(--lime);color:#14180f}
+.hero p{font-size:18px;margin:16px 0 26px}
+.hero svg{display:block;width:100%;height:auto}
+.hero .note{font-size:14px;margin:14px 0 0}
+nav{position:sticky;top:0;z-index:2;background:#14180f;display:flex;overflow-x:auto;padding:0 max(5vw,16px)}
+nav a{flex:none;color:#fff;text-decoration:none;font-size:15px;padding:12px 18px 12px 0;min-height:44px}
+nav a:focus-visible{outline-offset:-4px}
+.cart{background:#6f1628;color:#fff}.cart a{color:#fff}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:26px}
+.three>div{display:flex;flex-direction:column}
+.big{font:800 40px/1 Besley,Georgia,serif;margin:10px 0 12px}
+.three ul{list-style:none;padding:0;margin:0 0 14px}
+.three li{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #ffffff55;padding:9px 0}
+.three li span:last-child{flex:none;font-variant-numeric:tabular-nums}
+.three p{font-size:15px;margin:0}
+table{width:100%;border-collapse:collapse;margin:18px 0 8px}
+th{text-align:start;font-size:14px;color:var(--soft);font-weight:600;padding:8px 14px 8px 0;border-bottom:2px solid var(--ink)}
+td{vertical-align:top;padding:14px 14px 14px 0;border-bottom:1px solid var(--line)}
+td:first-child{width:29%}
+.pr{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.top td{background:var(--tint)}tr.top td:first-child{padding-left:12px}
+small{display:block;font-size:14px;color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:24px}
+.two svg{width:100%;height:auto;display:block;margin:14px 0;background:var(--tint)}
+svg text{font-family:"Public Sans",system-ui,sans-serif}
+.tint{background:var(--tint)}.tint .two svg{background:var(--bg)}
+.warn{border:2px solid var(--red);padding:18px 20px;margin-top:26px}.warn p:last-child{margin:0}
+ol,.plain{padding-left:22px;max-width:70ch}li{margin-bottom:8px}
+code{font:600 15px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.packs{display:block;width:100%;height:auto;max-width:760px;margin:20px 0}
+.key{list-style-position:inside;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 28px;padding:0;margin:22px 0 0;max-width:none}.key li{margin:0}.key li::marker{font-weight:700}
+@media(max-width:820px){.three,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.key{grid-template-columns:minmax(0,1fr)}.packs text{font-size:34px}.packs text[font-size="40"]{font-size:46px}.hero circle{r:30px}.hero svg text{font-size:40px}.stack thead{display:none}.stack tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}.stack tr.top{background:var(--tint);padding:14px 12px}.stack td,.stack tr.top td:first-child{display:block;width:auto;border:0;padding:2px 0;background:none}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+<h1>MN82 Land Cruiser: the owner’s guide</h1>
+<p>A cheap, good-looking trail truck. Grease it, fit soft tires and sort the rear springs, and it drives far better for about $27.</p>
+<svg viewBox="0 0 1000 470" role="img" aria-label="Sketch of the chassis from above, front on the left. Steering servo and front axle at the front, battery under the hood, motor and gearbox in the middle, a driveshaft to each axle, and leaf springs over the rear axle.">
+<g fill="#3b4235"><rect x="70" y="150" width="880" height="14" rx="5"/><rect x="70" y="306" width="880" height="14" rx="5"/><rect x="60" y="128" width="16" height="214" rx="6"/><rect x="940" y="140" width="14" height="190" rx="6"/></g>
+<rect x="97" y="3" width="186" height="72" rx="14" fill="#14180f"/><path d="M117 9v60" stroke="#4b5245" stroke-width="6"/><path d="M138 9v60" stroke="#4b5245" stroke-width="6"/><path d="M159 9v60" stroke="#4b5245" stroke-width="6"/><path d="M180 9v60" stroke="#4b5245" stroke-width="6"/><path d="M201 9v60" stroke="#4b5245" stroke-width="6"/><path d="M222 9v60" stroke="#4b5245" stroke-width="6"/><path d="M243 9v60" stroke="#4b5245" stroke-width="6"/><path d="M264 9v60" stroke="#4b5245" stroke-width="6"/><rect x="97" y="395" width="186" height="72" rx="14" fill="#14180f"/><path d="M117 401v60" stroke="#4b5245" stroke-width="6"/><path d="M138 401v60" stroke="#4b5245" stroke-width="6"/><path d="M159 401v60" stroke="#4b5245" stroke-width="6"/><path d="M180 401v60" stroke="#4b5245" stroke-width="6"/><path d="M201 401v60" stroke="#4b5245" stroke-width="6"/><path d="M222 401v60" stroke="#4b5245" stroke-width="6"/><path d="M243 401v60" stroke="#4b5245" stroke-width="6"/><path d="M264 401v60" stroke="#4b5245" stroke-width="6"/><rect x="737" y="3" width="186" height="72" rx="14" fill="#14180f"/><path d="M757 9v60" stroke="#4b5245" stroke-width="6"/><path d="M778 9v60" stroke="#4b5245" stroke-width="6"/><path d="M799 9v60" stroke="#4b5245" stroke-width="6"/><path d="M820 9v60" stroke="#4b5245" stroke-width="6"/><path d="M841 9v60" stroke="#4b5245" stroke-width="6"/><path d="M862 9v60" stroke="#4b5245" stroke-width="6"/><path d="M883 9v60" stroke="#4b5245" stroke-width="6"/><path d="M904 9v60" stroke="#4b5245" stroke-width="6"/><rect x="737" y="395" width="186" height="72" rx="14" fill="#14180f"/><path d="M757 401v60" stroke="#4b5245" stroke-width="6"/><path d="M778 401v60" stroke="#4b5245" stroke-width="6"/><path d="M799 401v60" stroke="#4b5245" stroke-width="6"/><path d="M820 401v60" stroke="#4b5245" stroke-width="6"/><path d="M841 401v60" stroke="#4b5245" stroke-width="6"/><path d="M862 401v60" stroke="#4b5245" stroke-width="6"/><path d="M883 401v60" stroke="#4b5245" stroke-width="6"/><path d="M904 401v60" stroke="#4b5245" stroke-width="6"/>
+<g fill="#6b7462"><rect x="178" y="72" width="24" height="326"/><rect x="818" y="72" width="24" height="326"/><circle cx="190" cy="235" r="36"/><circle cx="830" cy="235" r="36"/></g>
+<path d="M226 235H450M560 262H796" stroke="#14180f" stroke-width="12" stroke-dasharray="26 5"/>
+<g stroke="#6f1628" stroke-width="9" stroke-linecap="round"><path d="M202 120L400 157M202 350L400 313"/><path d="M700 118H960M700 352H960"/><path d="M730 129H930M730 341H930"/></g>
+<rect x="450" y="180" width="110" height="112" rx="10" fill="#14180f"/><rect x="560" y="186" width="104" height="48" rx="12" fill="#7c8573" stroke="#14180f" stroke-width="4"/>
+<rect x="258" y="176" width="150" height="118" rx="12" fill="#4f8a2b" stroke="#14180f" stroke-width="4"/>
+<rect x="92" y="196" width="62" height="78" rx="6" fill="#14180f"/>
+<circle cx="123" cy="235" r="24" fill="#6f1628"/><text x="123" y="246" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">1</text><circle cx="190" cy="235" r="24" fill="#6f1628"/><text x="190" y="246" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">2</text><circle cx="333" cy="235" r="24" fill="#6f1628"/><text x="333" y="246" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">3</text><circle cx="505" cy="235" r="24" fill="#6f1628"/><text x="505" y="246" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">4</text><circle cx="700" cy="262" r="24" fill="#6f1628"/><text x="700" y="273" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">5</text><circle cx="830" cy="235" r="24" fill="#6f1628"/><text x="830" y="246" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">6</text></svg>
+<ol class="key"><li><b>Steering servo.</b> 17 g, a common failure</li><li><b>Front axle.</b> Plastic, four links, coil shocks</li><li><b>Battery.</b> 7.4V, under the hood</li><li><b>Gearbox and 280 motor.</b> Mid-mounted</li><li><b>Driveshafts.</b> One to each axle, always 4WD</li><li><b>Rear axle.</b> Leaf springs plus coil shocks</li></ol>
+<p class="note">Sketch from above, front on the left. Not a parts drawing. Prices checked December 25, 2026.</p>
+</div></header>
+<nav aria-label="Sections"><a href="#truck">The truck</a><a href="#upgrades">Best upgrades</a><a href="#controller">Transmitter</a><a href="#care">Grease and care</a><a href="#tips">Tips</a><a href="#parts">Parts</a><a href="#carts">Batteries</a><a href="#chargers">Chargers</a><a href="#adapters">Adapters</a><a href="#wiring">Wiring</a><a href="#imax">iMAX B6</a><a href="#guides">Guides and threads</a><a href="#search">Search</a></nav>
+
+<section class="band" id="truck"><div class="in">
+<h2>The truck</h2>
+<p>The MN82 is MN Model’s licensed copy of the Toyota Land Cruiser LC79 pickup. HLSFWDRIVE is one of the seller names on Amazon. Search for “MN82” or “LC79” to find parts.</p>
+<div class="two"><div><h3>Specs</h3><table><tbody>
+<tr><td>Size</td><td>36 × 15.5 × 15.5 cm</td></tr>
+<tr><td>Wheelbase</td><td>21.3 cm</td></tr>
+<tr><td>Ground clearance</td><td>4 cm</td></tr>
+<tr><td>Weight</td><td>About 690 g, weighed by an owner</td></tr>
+<tr><td>Tires</td><td>62 × 24 mm, on 5 mm hex wheels</td></tr>
+<tr><td>Motor</td><td>280 brushed</td></tr>
+<tr><td>Speed</td><td>About 8 km/h (5 mph)</td></tr>
+<tr><td>Climbing</td><td>Up to 46°, says the maker</td></tr>
+<tr><td>Approach / departure</td><td>52° / 39°</td></tr>
+<tr><td>Battery</td><td>7.4V 500 mAh, about 30 minutes</td></tr>
+<tr><td>Transmitter</td><td>2.4 GHz, 2 channels, two AA cells</td></tr>
+</tbody></table><p><small>From <a href="https://www.mnrccars.com/products/mn-model-mn82-1-12-rtr-4wd-off-road-rc-crawler">an MN parts store</a>, except weight.</small></p></div>
+<div><h3>How the chassis works</h3><ul class="plain">
+<li><b>Frame:</b> one molded plastic piece, so there’s little to bolt or bend.</li>
+<li><b>Drive:</b> the motor sits mid-chassis on a gearbox. A driveshaft runs to each axle, and all four wheels are always driven.</li>
+<li><b>Front:</b> a solid axle on four plastic links with coil shocks.</li>
+<li><b>Rear:</b> a solid axle on leaf springs, with coil shocks as well. Using both makes it stiff.</li>
+<li><b>Shocks:</b> friction only, with no oil. One YouTuber measured them at 53 mm eye to eye in front and 48 mm at the rear.</li>
+<li><b>Axles:</b> plastic housings with no ball bearings, so grease matters.</li>
+<li><b>Electronics:</b> the receiver and ESC (motor controller) usually share one board, which also runs the lights.</li></ul></div></div>
+<div class="two"><div><h3>What owners like</h3><ul class="plain">
+<li>It looks right, it’s quiet, and the throttle is proportional.</li>
+<li>It’s tougher than it looks. One <a href="https://www.youtube.com/watch?v=tZHU4eBJYhk">2026 torture test</a> dropped it off a car roof and sank it repeatedly. Only the steering servo and a headlight lens failed.</li>
+<li>Parts are cheap and shared with the MN78, MN99S and MN168.</li></ul></div>
+<div><h3>What they don’t</h3><ul class="plain">
+<li>Hard tires and stiff springs hold it back on rocks. One <a href="https://forum.ih8mud.com/threads/anyone-playing-with-the-mn82-79-series.1352320/">IH8MUD owner</a> says it’s “not very good at all” at crawling.</li>
+<li>Front axle gears strip, mostly when dry or muddy.</li>
+<li>The stock ESC whines at low speed, and the radio or servo can die.</li></ul></div></div>
+<h3 style="margin-top:28px">Which version is which?</h3>
+<table class="stack"><thead><tr><th>Model</th><th>What’s different</th></tr></thead><tbody>
+<tr class="top"><td><b>MN82</b><small>Red or yellow. The truck this guide covers</small></td><td>Open bed, headlights only, 500 mAh battery</td></tr>
+<tr><td><b>MN82 Pro</b><small>Gray or silver</small></td><td>Open bed, plus brake lights, reverse lights and turn signals</td></tr>
+<tr><td><b>MN82S</b><small>Black or silver</small></td><td>Rear canopy, full lights, 1,200 mAh battery</td></tr>
+<tr><td><b>MN82T</b><small>Red or yellow</small></td><td>Tow truck with a boom, full lights, and a separate receiver and ESC</td></tr>
+</tbody></table>
+<p>Most parts are listed for the whole family, but body parts and electronics can differ. Compare photos before you buy.</p>
+</div></section>
+
+<section class="band cart" id="upgrades"><div class="in">
+<h2>Best-value upgrades</h2>
+<div class="three">
+<div><h3>Do this first</h3><div class="big">$26.98</div><ul>
+<li><a href="https://www.amazon.com/dp/B0CCNVGYXY">INJORA 63 × 24 mm soft tires</a><span>$15.99</span></li>
+<li><a href="https://www.amazon.com/dp/B000XBH9HI">Super Lube grease</a><span>$10.99</span></li></ul>
+<p>Then fix the rear springs for free. This is the advice owners agree on most, and it may be all you need.</p></div>
+<div><h3>Smooth power, stock transmitter</h3><div class="big">$71.97</div><ul>
+<li><a href="https://www.amazon.com/dp/B0DS3NX27Y">Brushless motor + 45A ESC</a><span>$50.99</span></li>
+<li><a href="https://www.mnrccars.com/products/mn-model-mn82-parts-2ch-receiver-82k-r">MN82 receiver 82K-R</a><span>$10.99</span></li>
+<li><a href="https://www.amazon.com/dp/B0F92F2F39">Steel transmission gears</a><span>$9.99</span></li></ul>
+<p>Best big upgrade. Ask the seller to confirm that the receiver works with your remote and lights. Shipping on it is extra.</p></div>
+<div><h3>Better transmitter, stock motor</h3><div class="big">$62.98</div><ul>
+<li><a href="https://www.amazon.com/dp/B0CCD9ZL6N">DumboRC X6PM-350 + receiver</a><span>$38.99</span></li>
+<li><a href="https://www.amazon.com/dp/B0CD2LTW7Y">Hobbywing 1060 ESC</a><span>$23.99</span></li></ul>
+<p>Best if your stock radio dies, or you want finer control. The stock lights won’t plug in.</p></div>
+</div></div></section>
+
+<section class="band" id="mods"><div class="in">
+<h2>Every mod, ranked by value</h2>
+<p>Based on five owner forums in English, German and French, a Japanese blog and 17 YouTube videos. For the videos, only descriptions and comments could be read.</p>
+<table class="stack"><thead><tr><th>Mod</th><th>Price</th><th>Rating</th><th>What owners found</th></tr></thead><tbody>
+<tr class="top"><td><b>1. Grease the gears</b><small><a href="#care">Which grease, and how</a></small></td><td class="pr">$10.99</td><td>4.8 (9,848)</td><td>Six German owners back this. One says the plastic gearbox became almost silent.</td></tr>
+<tr><td><b>2. Free rear spring fix</b></td><td class="pr">Free</td><td></td><td>Remove the rear coil shocks and move the leaf springs on top of the axle. It softens the rear and reduces sag.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B0CCNVGYXY">3. INJORA Swamp Stomper tires</a><small>63 × 24 mm, model T1018, set of 4</small></td><td class="pr">$15.99</td><td>4.7 (169)</td><td>An owner <a href="https://www.rockcrawler.de/thread/52942-mn82-ein-kleiner-toyota-lc79-in-1-12/?pageNo=29">fitted this exact tire</a> to the stock wheels and says it grips far better. Another runs INJORA’s 72 mm tires on them.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B0CZ6MF61R">4. 21 g metal-gear servo</a></td><td class="pr">$13.49</td><td>4.2 (102)</td><td>Buy it when the stock one dies. Owners use this size, often the DSpower 4.2 kg. One found that a bigger servo touched the electronics tray.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B0DS3NX27Y">5. Brushless motor + 45A ESC</a><small>2322, 2600KV, AM32, USB link included</small></td><td class="pr">$50.99</td><td>5.0 (only 3)</td><td>The upgrade owners love most: slow, smooth and strong. It bolts into the stock gearbox.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B0F92F2F39">6. Steel transmission gears</a></td><td class="pr">$9.99</td><td>5.0 (only 7)</td><td>Buy these with the brushless motor. One owner <a href="https://ameblo.jp/saru-tec/entry-12887461071.html">stripped the plastic gears</a> right after the swap. On the stock motor, skip them: they’re louder.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B0CW5GYH19">7. Metal driveshafts</a></td><td class="pr">$11.99</td><td>4.6 (32)</td><td>Also for brushless power. One MN82 buyer got the wrong shaft ends, so compare before fitting.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B0G1TD7RL5">8. Metal axles</a><small>Front, rear and driveshafts</small></td><td class="pr">$27.17</td><td>5.0 (only 1)</td><td><b>Owners disagree.</b> A <a href="https://rccrawler-france.com/threads/mn-82.36642/">French owner</a> says the weight finally made the rear suspension work. German owners report slop, binding and one failure on the first run. Wait until yours break.</td></tr>
+</tbody></table>
+<div class="two"><div><h3>Skip these</h3><ul class="plain">
+<li><b>Full metal kits.</b> One truck went from about 690 g to 898 g and climbed worse on the stock motor. In 2026, another owner took the loose metal arms back off.</li>
+<li><b>Metal gearbox housings.</b> Several owners found them loud and badly made. Put steel gears in the plastic housing.</li>
+<li><b>Cheap oil shocks.</b> <a href="https://www.youtube.com/watch?v=yCLGgait8gc">Bill’s Workbench</a> found that they leak. German owners like INJORA’s 59 mm front and 53 mm rear, but both pairs cost about $51.</li>
+<li><b>A 370 brushed motor.</b> Faster, but jerky when slow.</li>
+<li><b>Two-rod rear kits.</b> An owner says they stop the axle from tilting. The four-link kind works better.</li></ul></div>
+<div><h3>Free 3D prints</h3><ul class="plain">
+<li><a href="https://www.printables.com/model/1752456-mn82-lc79-18650-battery-box">18650 battery box</a>, fits the stock spot</li>
+<li><a href="https://www.printables.com/model/1913856-mn82-beadlock-rims-wheels-stock-10-13-tires">Beadlock wheels</a> for stock, 1.0" or 1.3" tires</li>
+<li><a href="https://www.printables.com/model/1729270-mn82-front-axle-replacement">Replacement front axle shaft</a></li>
+<li><a href="https://www.printables.com/model/1463637-mn82-steering-mod">Steering link</a>, made for more angle</li>
+<li><a href="https://www.thingiverse.com/thing:6986333">Roof rack, roll bar, bumpers and body lift</a></li>
+<li><a href="https://www.printables.com/model/1006156-mn82-rc-overland-rack">Overland rack</a> and <a href="https://www.printables.com/model/1464210-mn82-footsteps-and-trailer-hitch">steps with a hitch</a></li></ul></div></div>
+<div class="warn"><h3>Before you go brushless</h3><ul class="plain" style="margin:8px 0 0">
+<li><b>Set the low-voltage cutoff.</b> An owner found it’s off by default, so it can ruin a pack. Use the USB link and the <a href="https://am32.ca/downloads">AM32 tool</a>, at about 3.2V per cell.</li>
+<li><b>If the tool won’t connect,</b> install the driver and use a USB cable that carries data. A <a href="https://www.rockcrawler.de/thread/57141-mn82-mit-neebrc-brushless-combi/">September 2026 owner</a> tried that and still couldn’t connect. A <a href="https://www.amazon.com/dp/B013U1CP08">$6.59 voltage alarm</a> is a good backup.</li>
+<li><b>Stay on 2S.</b> 3S with steel gears destroyed one owner’s brass motor gear.</li>
+<li><b>Check the motor shaft is straight.</b> One owner received two bent ones.</li></ul></div>
+</div></section>
+
+<section class="band tint" id="controller"><div class="in">
+<h2>The transmitter</h2>
+<p><b>Keep the stock one until it annoys you or breaks.</b> <a href="https://rc-tnt.com/rc-crawlers/my-fave-mn82-upgrades/">RC-TNT</a> calls it “perfectly adequate”, even with the brushless kit.</p>
+<div class="two"><div><h3>Get more from the stock one</h3><ul class="plain">
+<li><b>Set the steering limits:</b> hold the wheel fully one way and press the trim buttons, then do the other side. <a href="https://www.rockcrawler.de/thread/52942-mn82-ein-kleiner-toyota-lc79-in-1-12/?pageNo=27">Two owners</a> confirm it.</li>
+<li><b>Steering reversed or off-center?</b> Check the reverse setting and trim first.</li>
+<li><b>Range:</b> sellers claim 50 to 100 m. Expect less.</li></ul></div>
+<div><h3>Bind it again</h3><ol><li>Turn the truck and transmitter off.</li><li>Hold BIND while turning the transmitter on. Its light flashes fast.</li><li>Turn the truck on. A solid light means it’s bound.</li></ol></div></div>
+<h3 style="margin-top:26px">If you want a different one</h3>
+<p>Another brand needs its own receiver. It usually needs a separate ESC too, because the stock board does both jobs.</p>
+<table class="stack"><thead><tr><th>Transmitter</th><th>Price</th><th>Rating</th><th>Why, and what to watch</th></tr></thead><tbody>
+<tr class="top"><td><a href="https://www.amazon.com/dp/B0CCD9ZL6N">DumboRC X6PM-350</a><small>6 channels, receiver included</small></td><td class="pr">$38.99</td><td>4.7 (220)</td><td><b>Best value.</b> Small, with adjustable steering travel and a throttle limit for kids. MN82 owners use DumboRC gear. Add an ESC.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B07GJC6MS1">Radiolink RC4GS V3</a><small>5 channels, receiver included</small></td><td class="pr">$55.99</td><td>4.8 (295)</td><td><b>Best if you’ll own several RC cars.</b> Stores 30 models. MN82 owners pair Radiolink radios with the tiny <a href="https://www.amazon.com/dp/B07YWLM521">R4FGM receiver</a>, $17.89. Add an ESC.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B0HJW87XXH">MN-89K set</a><small>6 channels, receiver and 40A brushed ESC</small></td><td class="pr">$46.99</td><td>None yet</td><td><b>Best chance of keeping the lights.</b> An MN82 owner did with an MN-89K. This listing doesn’t name the MN82, so ask about the light plug first.</td></tr>
+<tr><td><a href="https://www.mnrccars.com/products/mn-model-mn82pro-parts-original-remote-control">Original MN82 Pro remote</a><small>2 channels</small></td><td class="pr">$13.99</td><td>None shown</td><td><b>To replace a lost one.</b> MN says its 2.4 GHz remotes <a href="https://www.mnrccars.com/blog/is-the-24g-transmitter-compatible-with-other-mn-series-models">work across its models</a>.</td></tr>
+</tbody></table>
+<div class="two"><div><h3>Which ESC for the stock motor?</h3><p>The <a href="https://www.amazon.com/dp/B0CD2LTW7Y">Hobbywing 1060</a>, $23.99 (4.6, 193 ratings). Owners on <a href="https://www.rccrawler.com/forums/threads/mn-82-rc-landcruiser-79-with-mahi-mahi-custom-paint-job.633332/">RCCrawler</a> and Rockcrawler.de both chose one. Change its battery plug to SM-3P and set it to LiPo mode.</p></div>
+<div><h3>Check before you order</h3><p>Lift the body. If one board has the battery, motor and servo plugs, you need both a receiver and an ESC. Count the servo wires too: three should suit a normal receiver, but five won’t. <a href="https://www.youtube.com/watch?v=hVbXkRRuJf4">This wiring guide</a> shows the whole swap.</p><p>About the NB-7D radio sold with some brushless kits: one owner loves it, but another found laggy brake lights and no way to limit steering.</p></div></div>
+</div></section>
+
+<section class="band" id="care"><div class="in">
+<h2>Grease and care</h2>
+<table class="stack"><thead><tr><th>Product</th><th>Price</th><th>Rating</th><th>Use it for</th></tr></thead><tbody>
+<tr class="top"><td><a href="https://www.amazon.com/dp/B000XBH9HI">Super Lube synthetic grease</a></td><td class="pr">$10.99</td><td>4.8 (9,848)</td><td><b>Best overall, for the axles and gearbox.</b> Resists water and works on plastic and steel gears.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B001Q1AW64">Tamiya Cera Grease HG</a></td><td class="pr">$8.99</td><td>4.7 (1,499)</td><td><b>Made for RC models.</b> Ceramic grease, the type one MN82 owner used to replace the factory grease.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B0G6B53231">Plastic gear grease, 1 oz</a></td><td class="pr">$6.99</td><td>4.9 (51)</td><td><b>Cheapest.</b> White lithium grease sold for plastic gears.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B000BXOGHY">Super Lube oil</a></td><td class="pr">$7.49</td><td>4.8 (9,341)</td><td>A drop where the axle shafts turn in plastic.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B0002UEMZ2">Permatex blue threadlocker</a></td><td class="pr">$7.16</td><td>4.7 (9,092)</td><td>Metal screws into metal parts only. It can crack plastic.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B0G1LXD815">Hex drivers, 1.5 to 3 mm</a></td><td class="pr">$9.99</td><td>4.5 (49)</td><td>For metal upgrade parts. Good tips prevent stripped screws.</td></tr>
+</tbody></table>
+<p>Don’t use WD-40 as grease. Avoid ordinary petroleum grease or Vaseline on plastic gears.</p>
+<div class="two"><div><h3>How to grease it</h3><ol>
+<li>Unplug the battery. <a href="https://www.youtube.com/watch?v=ctPtW04s62Q">Take the body off</a>, watching the light wires.</li>
+<li>Take photos, then remove one axle at a time.</li>
+<li>Split the housing and wipe out the old grease and grit.</li>
+<li>Check for chipped teeth, and note where any thin washers go.</li>
+<li>Brush a thin coat onto every gear tooth. Don’t pack it full.</li>
+<li>Tighten the screws until just snug. Spin it by hand, and loosen slightly if it binds.</li>
+<li>Do the center gearbox the same way.</li></ol></div>
+<div><h3>When to check it</h3><ul class="plain">
+<li><b>Before the first hard drive:</b> grease both axles.</li>
+<li><b>After every drive:</b> unplug the battery, brush off grit, and check the wheel nuts.</li>
+<li><b>After water or mud:</b> dry it, then open the axles if they feel gritty. Sellers call it splash resistant, not waterproof.</li>
+<li><b>After fitting metal parts:</b> recheck every screw after one run. A French MN78 owner’s steering knuckle screws all needed threadlocker.</li>
+<li><b>New clicking:</b> stop and look at the front axle first.</li></ul></div></div>
+</div></section>
+
+<section class="band tint" id="tips"><div class="in">
+<h2>Tips and tricks</h2>
+<div class="two"><div><h3>Suspension and steering</h3><ul class="plain">
+<li>Front too stiff? One owner cut two coils off the front springs.</li>
+<li>Add about 60 g of stick-on wheel weights, low and toward the front. Curtain lead tape also fits inside the front frame rails.</li>
+<li>Keep the steering link in the middle hole of the servo arm. The outermost can bind the driveshaft.</li>
+<li>If the leaf springs spread apart, wrap them loosely with heat-shrink.</li></ul></div>
+<div><h3>Tires, lights and wiring</h3><ul class="plain">
+<li>If stock tires pop off the rims, glue them.</li>
+<li>For SCX24-style 1.0" wheels, use <a href="https://www.amazon.com/dp/B0CVXKDL2R">5 mm to 7 mm hex adapters</a>, $9.99. The listing names the MN82.</li>
+<li>Tires over about 64 mm can rub. A 5 mm body lift or trimmed inner fenders helps.</li>
+<li>Red is the shared positive wire for the lights. The board can’t run many extra LEDs, so use the <a href="https://www.amazon.com/dp/B0DPGW446S">plug-in kit</a>, $20.69.</li>
+<li>With a new receiver, channel 1 is steering and channel 2 is the ESC.</li>
+<li>Short on space? One owner moved the receiver under the bed.</li></ul></div></div>
+</div></section>
+
+<section class="band" id="parts"><div class="in">
+<h2>Replacement parts</h2>
+<p>These are original-type parts from <a href="https://www.mnrccars.com/search?q=MN82">mnrccars.com</a>, which stocks far more than Amazon. I haven’t checked its shipping cost or speed. Yours may differ from the Pro, so compare photos first.</p>
+<table class="stack"><thead><tr><th>Part</th><th>Price</th><th>When you need it</th></tr></thead><tbody>
+<tr><td><a href="https://www.mnrccars.com/products/mn-model-mn82-parts-integrated-receiver-board-e0-19">Receiver board E0-19</a></td><td class="pr">$12.99</td><td>Dead electronics, or a battery plugged in backwards</td></tr>
+<tr><td><a href="https://www.mnrccars.com/products/mn-model-mn82-parts-receiver-transmitter-batttery-and-usb-charger-82k-7aw-o">Receiver, remote, battery and charger</a></td><td class="pr">$34.99</td><td>Several of those lost or dead at once</td></tr>
+<tr><td><a href="https://www.mnrccars.com/products/mn-model-mn82pro-parts-original-front-axle">Front axle</a> or <a href="https://www.mnrccars.com/products/mn-model-mn82pro-parts-original-rear-axle">rear axle</a><small>Listed for the MN82Pro</small></td><td class="pr">$14.99 / $13.99</td><td>Clicking, or a wheel that won’t drive. The front is the common failure</td></tr>
+<tr><td><a href="https://www.mnrccars.com/products/mn-model-mn82-parts-servo-kit-e0-04">Steering servo kit E0-04</a></td><td class="pr">$12.99</td><td>Steering is dead or jittery</td></tr>
+<tr><td><a href="https://www.mnrccars.com/search?q=MN82+motor">280 motor assembly 78A-01</a></td><td class="pr">$12.99</td><td>Weak or dead motor</td></tr>
+<tr><td><a href="https://www.mnrccars.com/products/mn-model-mn82pro-rc-car-upgrade-parts-central-gearbox-assembly">Center gearbox</a><small>Listed for the MN82Pro</small></td><td class="pr">$12.99</td><td>Stripped gears and a damaged housing</td></tr>
+<tr><td><a href="https://www.mnrccars.com/products/mn-model-mn82pro-parts-original-drive-shaft">Driveshaft</a><small>Listed for the MN82Pro</small></td><td class="pr">$5.99</td><td>Motor spins but one axle doesn’t</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B0DPGW446S">Plug-in light kit</a><small>Amazon, 5.0 (only 2)</small></td><td class="pr">$20.69</td><td>Broken lights, or adding tail lights and indicators</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band cart" id="carts"><div class="in">
+<h2>Batteries: three ways to buy</h2>
+<p>Two bigger 18650 cells beat four small 14500 cells. They hold 1,500 to 3,000 mAh, against about 1,000 to 1,600.</p>
+<div class="three">
+<div><h3>Best setup</h3><div class="big">$65.57</div><ul>
+<li><a href="https://www.amazon.com/dp/B0D3PP8BP5">VIFLY ToothStor, 4 ports</a><span>$36.99</span></li>
+<li><a href="https://www.amazon.com/dp/B0GBV3VQPJ">Zeee 2,000 mAh, 2 packs</a><span>$21.59</span></li>
+<li><a href="https://www.amazon.com/dp/B0BW777LBK">SM-3P pigtails, 10 pairs</a><span>$6.99</span></li></ul>
+<p>The Zeee packs have their own white balance plug, so they go straight into the charger. You only solder a truck plug onto each one. Add $8.99 of <a href="https://www.amazon.com/dp/B07QLYCVK3">balance leads</a> to charge the stock pack too.</p></div>
+<div><h3>Cheaper USB-C setup</h3><div class="big">$41.57</div><ul>
+<li><a href="https://www.amazon.com/dp/B0BHQMHPTT">Radiolink CM210, 1 port</a><span>$12.99</span></li>
+<li><a href="https://www.amazon.com/dp/B0GBV3VQPJ">Zeee 2,000 mAh, 2 packs</a><span>$21.59</span></li>
+<li><a href="https://www.amazon.com/dp/B0BW777LBK">SM-3P pigtails, 10 pairs</a><span>$6.99</span></li></ul>
+<p>The same batteries, charged one at a time. It runs from 5V USB-C, so it needs no 65W brick. Don’t use it on the stock 500 mAh pack: up to 1.5A is too fast.</p></div>
+<div><h3>No soldering</h3><div class="big">$19.99</div><ul>
+<li><a href="https://www.amazon.com/dp/B0FFGFYSPK">elxjar 1,500 mAh, 2 packs</a><span>$19.99</span></li>
+<li><span>Two USB chargers</span><span>included</span></li></ul>
+<p>It has the same SM-3P plug as your truck, and two reviewers run it in an MN82. Charging is slow. Compare the wire order with your stock pack before plugging in.</p></div>
+</div></div></section>
+
+<section class="band" id="batteries"><div class="in">
+<h2>Batteries</h2>
+<svg class="packs" viewBox="0 0 1000 340" role="img" aria-label="Packs drawn to the same scale. Stock: 54 by 28.5 millimetres, 500 mAh. Upgrade: 69 by 37 millimetres, 1500 to 3000 mAh.">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd05a"/><stop offset=".22" stop-color="#dcf8bd"/><stop offset=".48" stop-color="#6fae3f"/><stop offset=".54" stop-color="#7fc04b"/><stop offset=".74" stop-color="#cdf0a6"/><stop offset="1" stop-color="#5c9632"/></linearGradient>
+<linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22261f"/><stop offset=".22" stop-color="#6a7163"/><stop offset=".48" stop-color="#0c0e0a"/><stop offset=".54" stop-color="#171a14"/><stop offset=".74" stop-color="#565d50"/><stop offset="1" stop-color="#080a06"/></linearGradient>
+</defs>
+<g fill="none" stroke-width="6" stroke-linecap="round">
+<path d="M66 122C20 122 14 60 60 48" stroke="#111"/><path d="M66 134C6 134 2 50 60 38" stroke="#2f49c9"/><path d="M66 146C-8 146-8 40 60 28" stroke="#d22a2a"/>
+<path d="M536 100C486 100 480 44 536 34" stroke="#d22a2a"/><path d="M536 114C470 114 466 32 536 22" stroke="#111"/>
+</g>
+<rect x="56" y="16" width="62" height="42" rx="4" fill="#14180f"/>
+<rect x="532" y="10" width="62" height="36" rx="4" fill="#14180f"/>
+<path d="M536 190C492 190 490 262 540 270" fill="none" stroke="#e7b400" stroke-width="5"/><rect x="536" y="254" width="46" height="34" rx="3" fill="#fff" stroke="#14180f" stroke-width="2"/>
+<rect x="66" y="82" width="324" height="171" rx="16" fill="#5d9434" transform="translate(8 9)"/>
+<rect x="66" y="82" width="324" height="171" rx="16" fill="url(#g)"/>
+<rect x="536" y="60" width="414" height="222" rx="18" fill="#5d9434" transform="translate(8 9)"/>
+<rect x="536" y="60" width="414" height="222" rx="18" fill="url(#k)"/>
+<rect x="536" y="254" width="46" height="34" rx="3" fill="#fff" stroke="#14180f" stroke-width="2"/>
+<text x="228" y="158" text-anchor="middle" font-size="40" font-weight="700" fill="#14180f">500 mAh</text>
+<text x="228" y="198" text-anchor="middle" font-size="24" font-weight="600" fill="#14180f">Stock pack</text>
+<text x="752" y="158" text-anchor="middle" font-size="40" font-weight="700" fill="#fff">1,500–3,000 mAh</text>
+<text x="752" y="200" text-anchor="middle" font-size="24" font-weight="600" fill="#fff">18650 upgrade</text>
+<text x="228" y="296" text-anchor="middle" font-size="24" font-weight="600" fill="#14180f">54 × 28.5 × 14.6 mm</text>
+<text x="752" y="322" text-anchor="middle" font-size="24" font-weight="600" fill="#14180f">69 × 37 × 19.5 mm</text>
+</svg>
+
+<p>All of these are 7.4V (2S). Don’t go to 3S: an MN parts retailer says the stock speed controller doesn’t support it. The first four are the larger 18650 size.</p>
+<table class="stack"><thead><tr><th>Pack</th><th>Price</th><th>Rating</th><th>Why, and what to watch</th></tr></thead><tbody>
+<tr class="top"><td><a href="https://www.amazon.com/dp/B0GBV3VQPJ">Zeee 2,000 mAh, 2 packs</a><small>69 × 37 × 19.5 mm, 102 g</small></td><td class="pr">$21.59</td><td>5.0 (only 4)</td><td><b>Best if you solder.</b> It has a separate JST-XH balance plug, so the blue-wire question goes away. Lists other MN trucks, not the MN82. Swap its SM-2P plug for SM-3P.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B0FFGFYSPK">elxjar 1,500 mAh, 2 packs</a><small>68 × 37 × 19 mm</small></td><td class="pr">$19.99</td><td>4.1 (57)</td><td><b>Best plug-in pack.</b> Two reviewers use it in an MN82. Another says it is really 1,200 mAh.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B0DGPFFFJP">Zeee 3,000 mAh, 2 packs</a><small>69 × 37.5 × 19.5 mm, about 100 g</small></td><td class="pr">$27.89</td><td>4.4 (55)</td><td><b>Longest runtime,</b> also with a JST-XH balance plug. Swap the T-plug for SM-3P. One reviewer found the bundled USB charger stops early.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B09P8FNG95">Blomiky 1,200 mAh, 2 packs</a><small>69 × 36.5 × 18.5 mm</small></td><td class="pr">$19.99</td><td>4.4 (182)</td><td>The listing names the MN82. The most-reviewed option, but less capacity for the same money.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B0GKM4V3WS">Blomiky 600 mAh, 2 packs</a><small>54 × 28.5 × 14.6 mm</small></td><td class="pr">$15.99</td><td>4.2 (24)</td><td>Closest match to your stock pack, and names the MN82. Only worth it if the bigger packs don’t fit.</td></tr>
+</tbody></table>
+<div class="two"><div><h3>Will it fit?</h3><p>Very likely. A <a href="https://www.printables.com/model/1752456-mn82-lc79-18650-battery-box">printed 18650 box</a> fits snugly in the stock battery spot with no body changes, and photos show it in place. German owners also run 18650 packs there. Still measure first: you want about 70 × 38 × 20 mm, plus wire room.</p><p>One <a href="https://www.mnrccars.com/blog/how-to-choose-a-battery-for-the-mn-model-mn82-rc-car">MN parts retailer</a> gives the bay as 156 × 48 mm but no height. I couldn’t confirm that number.</p></div>
+<div><h3>Skip these</h3><ul class="plain"><li>“5,000 mAh” SM-3P packs, such as B0GD1KKPXQ. Two 18650 cells in series can’t hold that.</li><li><a href="https://www.amazon.com/dp/B0HGRNYYLP">YUCT 3,000 mAh</a>, $36.98. No reviews, and its photo seems to show a different wire order from your pack.</li><li><a href="https://www.amazon.com/dp/B0DJPFL7HD">The 800 mAh four-pack</a>, $24.99. Rated 3.7, with complaints about loose terminals and a 700 mAh label.</li></ul></div></div>
+</div></section>
+
+<section class="band tint" id="chargers"><div class="in">
+<h2>Chargers that use only the balance plug</h2>
+<p>These all take the white 3-pin JST-XH plug and nothing else.</p>
+<table class="stack"><thead><tr><th>Charger</th><th>Price</th><th>Rating</th><th>Why, and what to watch</th></tr></thead><tbody>
+<tr><td><a href="https://www.amazon.com/dp/B0D3PP8BP5">VIFLY ToothStor</a><small>4 packs, 0.2–1.5A each, USB-C PD</small></td><td class="pr">$36.99</td><td>4.7 (57)</td><td><b>Best overall.</b> Shows cell voltages and has storage mode. It goes low enough for your stock pack, but all four ports share one current setting. Needs a 65W USB-C PD brick.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B0BHQMHPTT">Radiolink CM210</a><small>1 pack, up to 1.5A, 5V USB-C</small></td><td class="pr">$12.99</td><td>4.6 (109)</td><td><b>Best cheap one.</b> For packs of 1,500 mAh and up. No current setting and no storage mode.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B0F1MZJ6LP">Gens Ace iMars S10</a><small>1 pack, up to 0.8A, 5V USB-C, 2S–3S</small></td><td class="pr">$13.99</td><td>4.6 (54)</td><td>Gentler and slower. The better cheap choice for 1,200 mAh packs.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B0GSYJYDYW">PinBoTronix 4-port</a><small>4 packs, fixed 1.3A, USB-C PD, 1S–3S</small></td><td class="pr">$32.99</td><td>4.1 (21)</td><td>Only makes sense if you also have 1S or 3S packs. No screen, and too fast for the stock pack.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B0G529FDRQ">Tosiicop 2-in-1 cable</a><small>2 packs, 1A each, USB-A</small></td><td class="pr">$7.59</td><td>4.4 (121)</td><td>The cheapest way to charge two at once. Seller recommends 500 to 2,000 mAh packs.</td></tr>
+</tbody></table>
+<div class="two"><div><h3>ToothStor settings</h3><p>Choose <b>4.20V</b>, never 4.35V, which overcharges these cells. It remembers the last setting, so check it each time. Use about 0.5A for the stock pack, 1.2A for 1,200 mAh, and 1.5A for anything from 1,500 mAh up. Use 3.80V or 3.85V for storage.</p><p>A nearly identical <a href="https://www.amazon.com/dp/B0GS5658RG">$34.99 listing</a> rates 4.4. One buyer there blames it for dead power supplies, so I’d pay the extra $2.</p></div>
+<div><h3>Need a 65W brick?</h3><p><a href="https://www.amazon.com/dp/B087MFLLCR">Amazon Basics 65W</a> is $13.30 (4.5, 3,326 ratings). <a href="https://www.amazon.com/dp/B08T5QN2TR">Anker Nano II 65W</a> is $25.99 (4.7, 8,009 ratings). A 65W laptop charger with USB-C PD works too.</p><h3>Want one for bigger RC cars?</h3><p>Get the <a href="https://www.amazon.com/dp/B0GDK65S7G">SKYRC B6 Neo2</a>, $39.99 (4.5, 81 ratings): 1S–6S, 80W over USB-C, and down to 0.2A. The <a href="https://www.amazon.com/dp/B08F7C1T2T">ISDT PD60S</a> is $17.00 (4.3, 212 ratings) for 1S–4S. Both need the main lead and the balance plug connected.</p></div></div>
+<p style="margin-top:20px"><b>Not recommended:</b> the $18.94 Spektrum (reviews report early failures), the ISDT UC2 Mini (2.0 stars, one melted), and the ToolkitRC U3 V2 ($14.99 at <a href="https://www.racedayquads.com/products/toolkitrc-u3-v2-3a-38w-2-3s-usb-c-balance-lipo-charger">RaceDayQuads</a>), whose 3A is too fast for most of these packs.</p>
+</div></section>
+
+<section class="band" id="adapters"><div class="in">
+<h2>Adapter parts</h2>
+<table class="stack"><thead><tr><th>Part</th><th>Price</th><th>Rating</th><th>What it’s for</th></tr></thead><tbody>
+<tr class="top"><td><a href="https://www.amazon.com/dp/B0BW777LBK">SM-3P pigtails, 10 pairs</a><small>22 AWG, 15 cm</small></td><td class="pr">$6.99</td><td>4.6 (81)</td><td><b>Needed for everything here.</b> Both halves, so you can make battery plugs and charging adapters.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B07QLYCVK3">JST-XH 2S balance leads, 5</a><small>22 AWG silicone, 20 cm</small></td><td class="pr">$8.99</td><td>4.8 (618)</td><td><b>To charge SM-3P packs</b> on a balance-plug charger. Cut one and use the end that fits the charger.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B08HZ3CB2F">XT60 + 4 mm banana + 2S balance, 2</a><small>12 AWG, with 22 AWG balance wires</small></td><td class="pr">$9.99</td><td>4.7 (46)</td><td><b>For the iMAX B6 or an XT60 charger.</b> Replaces both your missing banana plugs and the balance plug.</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B07BF8154S">XT60 pigtails, 2 pairs</a><small>14 AWG, 10 cm</small></td><td class="pr">$6.99</td><td>4.7 (314)</td><td>Only if you want to build an XT60 adapter from scratch. Use the female half.</td></tr>
+</tbody></table>
+<p>Skip the cheaper $6.99 balance-lead set. It has thinner 26 AWG wire, which is a poor match for 1.5A.</p>
+<p>A ready-made SM-3P to XT60 and balance cable may exist: <a href="https://www.ebay.de/itm/355836192986">eBay item 355836192986</a>. The page wouldn’t load for me, so check price, stock and wiring yourself.</p>
+</div></section>
+
+<section class="band tint" id="wiring"><div class="in">
+<h2>Wiring</h2>
+<p>Go by pin position and your meter, not wire colour. The balance leads come with one red and two black wires, and LED-strip pigtails can use any colours.</p>
+<div class="two">
+<div><h3>Put a truck plug on a Zeee pack</h3>
+<svg viewBox="0 0 520 220" role="img" aria-label="Zeee main red goes to SM-3P red, main black to SM-3P black, middle pin stays empty. The white balance plug stays as it is.">
+<g fill="none" stroke-width="7"><path d="M150 60H350" stroke="#d22a2a"/><path d="M150 124H350" stroke="#777"/><path d="M290 92H350" stroke="#4e68ea" stroke-dasharray="7 7"/><path d="M150 180H350" stroke="#d9a900"/></g>
+<rect x="10" y="34" width="140" height="166" rx="10" fill="#22261f"/><text x="80" y="112" fill="#fff" font-size="22" font-weight="700" text-anchor="middle">Zeee pack</text>
+<rect x="350" y="40" width="160" height="104" rx="5" fill="#22261f"/><text x="430" y="68" fill="#fff" font-size="18" text-anchor="middle">Red</text><text x="430" y="99" fill="#fff" font-size="18" text-anchor="middle">Middle: empty</text><text x="430" y="131" fill="#fff" font-size="18" text-anchor="middle">Black</text>
+<rect x="350" y="160" width="160" height="40" rx="4" fill="#fff" stroke="#555"/><text x="430" y="186" fill="#14180f" font-size="18" text-anchor="middle">Leave as it is</text>
+<text x="430" y="26" fill="currentColor" font-size="18" font-weight="600" text-anchor="middle">SM-3P to truck</text></svg>
+<p>Use the SM-3P half that looks like the one on your stock pack. Match its red and black positions exactly. Cut and join one wire at a time so the pack can’t short.</p></div>
+<div><h3>Charge an SM-3P pack by balance plug</h3>
+<svg viewBox="0 0 520 220" role="img" aria-label="SM-3P black goes to JST-XH negative, blue to the middle pin, red to positive.">
+<g fill="none" stroke-width="7"><path d="M170 68H350" stroke="#d22a2a"/><path d="M170 112H350" stroke="#4e68ea"/><path d="M170 156H350" stroke="#777"/></g>
+<rect x="10" y="40" width="160" height="144" rx="6" fill="#22261f"/><text x="90" y="75" fill="#fff" font-size="18" text-anchor="middle">Red, 7.4V</text><text x="90" y="119" fill="#fff" font-size="18" text-anchor="middle">Blue, 3.7V</text><text x="90" y="163" fill="#fff" font-size="18" text-anchor="middle">Black, 0V</text>
+<rect x="350" y="40" width="160" height="144" rx="6" fill="#fff" stroke="#555"/><text x="430" y="75" fill="#14180f" font-size="18" text-anchor="middle">Positive</text><text x="430" y="119" fill="#14180f" font-size="18" text-anchor="middle">Middle</text><text x="430" y="163" fill="#14180f" font-size="18" text-anchor="middle">Negative</text>
+<text x="90" y="26" fill="currentColor" font-size="18" font-weight="600" text-anchor="middle">SM-3P to pack</text><text x="430" y="26" fill="currentColor" font-size="18" font-weight="600" text-anchor="middle">JST-XH to charger</text></svg>
+<p>Use the SM-3P half that looks like the end of your stock USB cable. This only works if blue is the midpoint, so do the check below first.</p></div>
+</div>
+<div class="warn"><h3>Check the blue wire first</h3>
+<p style="margin-top:8px">Set the meter to DC volts, with black on black and red on blue.</p>
+<ul class="plain"><li><b>About 3.6 to 4.2V:</b> it’s the midpoint. The three-wire adapter is right.</li><li><b>About 7.2 to 8.4V:</b> it’s joined to red. Don’t connect it to the balance plug, because that would short a cell. Keep using the USB cable for that pack.</li><li><b>0V:</b> it isn’t connected, so you can’t balance that pack.</li></ul>
+<p>Midpoint is more likely, since blue sits in the middle of the plug and your USB cable has three wires. But one Blomiky listing says red and blue are both positive.</p>
+<p>Check every new pack’s polarity too. One forum member fried an MN82 plugging in a different battery, and reviewers of both Blomiky packs report one smoking when connected.</p></div>
+</div></section>
+
+<section class="band" id="imax"><div class="in">
+<h2>Using your iMAX B6</h2>
+<p>One <a href="https://www.amazon.com/dp/B08HZ3CB2F">$9.99 two-pack</a> covers it, and the second lead can become an adapter for an XT60 charger.</p>
+<ol><li>Cut off the XT60 plug. Keep the two 4 mm banana plugs and the white balance plug.</li><li>Join thick red to SM-3P red, and thick black to SM-3P black.</li><li>Join the thin loose wire with the small bullet to SM-3P blue. It’s the balance midpoint, so blue must read about 3.7V.</li><li>Check for shorts and polarity with the meter before connecting a pack.</li><li>Plug the bananas and the 2S balance plug into the B6 first, and the battery last. Unplug the battery first when done.</li></ol>
+<p>Use Li-ion balance mode, 2S, at 0.5A for the stock pack. It may stop at 4.1V per cell, which is slightly less full and easier on the cells.</p>
+<p>For an XT60 charger, cut off the banana plugs instead and keep the XT60. Each thick wire shares its banana with a thin balance wire, so keep each pair together.</p>
+</div></section>
+
+<section class="band" id="guides"><div class="in">
+<h2>Guides and threads worth your time</h2>
+<table class="stack"><thead><tr><th>Threads</th><th>Good for</th></tr></thead><tbody>
+<tr class="top"><td><a href="https://www.rockcrawler.de/thread/52942-mn82-ein-kleiner-toyota-lc79-in-1-12/?pageNo=1">Rockcrawler.de: MN82 owners</a><small>33 pages, German. Use your browser’s translate</small></td><td><b>Start here.</b> Try <a href="https://www.rockcrawler.de/thread/52942-mn82-ein-kleiner-toyota-lc79-in-1-12/?pageNo=22">pages 22 to 24</a> for brushless and radios, <a href="https://www.rockcrawler.de/thread/52942-mn82-ein-kleiner-toyota-lc79-in-1-12/?pageNo=27">27</a> for the steering trick, <a href="https://www.rockcrawler.de/thread/52942-mn82-ein-kleiner-toyota-lc79-in-1-12/?pageNo=29">29</a> for tires, <a href="https://www.rockcrawler.de/thread/52942-mn82-ein-kleiner-toyota-lc79-in-1-12/?pageNo=31">31</a> for shocks, and <a href="https://www.rockcrawler.de/thread/52942-mn82-ein-kleiner-toyota-lc79-in-1-12/?pageNo=33">33</a> for the newest posts, from 2026.</td></tr>
+<tr><td><a href="https://www.rockcrawler.de/thread/53328-smitis-mn82-toyotas-lc-79/">Rockcrawler.de: Smiti’s MN82s</a><small>German, updated October 2026</small></td><td>One builder’s mods, including the ones they took back off.</td></tr>
+<tr><td><a href="https://rccrawler-france.com/threads/mn-82.36642/">RCCrawler France: MN 82</a><small>French, 2025</small></td><td>Metal axles, then brushless, with the lights still working.</td></tr>
+<tr><td><a href="https://forum.ih8mud.com/threads/anyone-playing-with-the-mn82-79-series.1352320/">IH8MUD: Anyone playing with the MN82?</a><small>English</small></td><td>Honest opinions from real Land Cruiser owners.</td></tr>
+<tr><td><a href="https://www.rctalk.com/forum/threads/tyre-tips-for-mn82.143251/">RCTalk: Tyre tips for MN82</a><small>English, 2024</small></td><td>Softening tires, hex sizes and adapters.</td></tr>
+<tr><td><a href="https://www.rctalk.com/forum/threads/mn82-bruiser-cruiser.144295/">RCTalk: Bruiser Cruiser</a><small>English</small></td><td>A 2.2 kg metal build and what went wrong, plus a $40 version.</td></tr>
+<tr><td><a href="https://www.rccrawler.com/forums/threads/mn82-brushless-upgrade-mega-truck-1-9-rock-crushers.633378/">RCCrawler: brushless mega truck</a><small>English, 2024</small></td><td>A wild build using a cheap drone motor and an AM32 ESC.</td></tr>
+<tr><td><a href="https://www.tamiyaclub.com/forum/index.php?/topic/107984-land-cruiser-lc79-mn82/">Tamiyaclub: LC79 MN82</a><small>English. Site offline until about December 27</small></td><td>About $130 of metal upgrades, according to a search summary.</td></tr>
+</tbody></table>
+<table class="stack" style="margin-top:34px"><thead><tr><th>Guides and videos</th><th>Good for</th></tr></thead><tbody>
+<tr><td><a href="https://www.youtube.com/watch?v=_grmr4Nu06w">Teardown and parts explained</a><small>Bill’s Workbench, 2024</small></td><td>Seeing what every part does before you open yours.</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=hVbXkRRuJf4">Radio, ESC and battery wiring guide</a><small>Bill’s Workbench, March 2026</small></td><td>Replacing a dead stock radio, step by step.</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=S9D5W3nR34o">Brushless with stock driveshafts</a><small>SZUMI RC, November 2026</small></td><td>The simplest brushless install.</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=y4PPqttbtOs">Bind the brushless kit to the stock transmitter</a><small>RC Hobby Nation, April 2026</small></td><td>Keeping your original transmitter.</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=xShmLldtdbk">Full light kit install</a><small>SZUMI RC, 2025</small></td><td>Adding brake, reverse and turn lights.</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=LR9E7wzO2tk">Metal chassis and 4-link build guide</a><small>RCOCM, 2025</small></td><td>Going all the way, with a parts list.</td></tr>
+<tr><td><a href="https://rc-tnt.com/rc-crawlers/my-fave-mn82-upgrades/">My Fave MN82 Upgrades</a><small>RC-TNT, sponsored by Banggood</small></td><td>Board photos, light wiring and what to skip.</td></tr>
+<tr><td><a href="https://rcmega.com/blogs/rc-guides/rc-crawler-first-upgrades">Crawler upgrades: what to change first</a><small>RC Mega, a seller, 2026</small></td><td>Matching the problem to the fix.</td></tr>
+<tr><td><a href="https://rcmega.com/blogs/rc-guides/rc-car-maintenance-checklist">What to check after every drive</a><small>RC Mega, 2026</small></td><td>A clear maintenance routine.</td></tr>
+<tr><td><a href="https://rcmega.com/blogs/rc-guides/mn82-mn82p-mn82s-mn82t-comparison">MN82 vs Pro vs S vs T</a><small>RC Mega, 2026</small></td><td>Telling the versions apart.</td></tr>
+</tbody></table>
+<p>Reddit isn’t covered here because it blocked automated reading. For more, search <code>MN82</code> in the RC crawler subreddits, sorted by new. I haven’t watched the videos: these notes come from their titles and descriptions.</p>
+</div></section>
+
+<section class="band hero" id="search"><div class="in">
+<h2>Search terms</h2>
+<div class="two" style="margin-top:12px"><div><h3>Batteries</h3><ul class="plain"><li><code>7.4V SM-3P battery MN82</code></li><li><code>Zeee 2S Li-ion 7.4V</code></li><li><code>7.4V 18650 2S JST-XH balance</code></li><li><code>MN99S battery SM3P</code></li></ul></div>
+<div><h3>Chargers and adapters</h3><ul class="plain"><li><code>2S balance charger USB-C JST-XH</code></li><li><code>VIFLY ToothStor</code></li><li><code>JST SM 3 pin pigtail 22AWG</code></li><li><code>JST-XH 2S balance extension</code></li><li><code>4mm banana XT60 2S balance lead</code></li></ul></div>
+<div><h3>Truck parts</h3><ul class="plain"><li><code>MN82 LC79 upgrade parts</code></li><li><code>INJORA 1.0 63*24mm T1018</code></li><li><code>MN82 steel transmission gear</code></li><li><code>2322 2600KV AM32 MN82</code></li><li><code>MN78 MN99S parts</code> (many are shared)</li></ul></div></div>
+</div></section>
+</body>
+</html>
