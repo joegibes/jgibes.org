@@ -47,7 +47,7 @@ def drop_hidden(bm, around=()):
     tree = BVHTree.FromPolygons(v, p); dead = []
     for f in bm.faces:
         c, n = f.calc_center_median(), f.normal; ds = [d for d in DIRS if d.dot(n) > .02]
-        pts = [c] + [c.lerp(x.co, .9) for x in f.verts][:8]
+        pts = [c] + [c.lerp(x.co, k) for x in f.verts[:8] for k in (.3, .6, .9)]    # several per edge: long tubes pass through other parts
         if not any(tree.ray_cast(q + n * .004, d)[0] is None for q in pts for d in ds): dead.append(f)
     k = len(dead); bmesh.ops.delete(bm, geom=dead, context='FACES'); return k
 count = lambda bm: sum(len(f.verts) - 2 for f in bm.faces)
@@ -99,7 +99,7 @@ for n, bm in BM.items():
     O[n] = bpy.data.objects.new(n, me); web.objects.link(O[n]); me.uv_layers.active = me.uv_layers['ao']
 O['wheel'].matrix_world = wheels['wheel-fl'].matrix_world.copy()
 for c in (g['CH'], g['BODY']):
-    for o in c.all_objects: o.hide_render = True
+    for o in list(c.all_objects): o.hide_render = True
 W = {n: O['wheel'] if n == 'wheel-fl' else bpy.data.objects.new(n, O['wheel'].data) for n in wheels}
 for n, o in W.items():
     if n != 'wheel-fl': web.objects.link(o); o.matrix_world = wheels[n].matrix_world.copy()
@@ -115,7 +115,7 @@ bpy.ops.object.mode_set(mode='OBJECT')
 
 # ---------------------------------------------------------------- ambient occlusion, the chassis without its body
 g['use_gpu'](); S.cycles.samples = 256; S.cycles.use_denoising = False; S.world.light_settings.distance = AO_REACH
-for o in g['LX'].objects: o.hide_render = True
+for o in list(g['LX'].objects): o.hide_render = True
 b = S.render.bake; b.margin = 8; b.target = 'IMAGE_TEXTURES'; b.use_selected_to_active = False
 O['body'].hide_render = True; b.use_clear = True; pick([o for o in unwrap if o != O['body']]); bpy.ops.object.bake(type='AO')
 O['body'].hide_render = False; b.use_clear = False; pick([O['body']]); bpy.ops.object.bake(type='AO')
