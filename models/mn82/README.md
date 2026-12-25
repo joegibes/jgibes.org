@@ -4,5 +4,5 @@ Low-poly model of the MN Model MN82, used for the renders on `/mn82/`. Modelled 
 
 - `mn82.blend`: Blender 5 scene with camera and lights
 - `mn82.glb`: the truck in metres, for other programs
-- `build.py`: builds everything above. `blender -b --python build.py -- render` also writes `chassis.png` and `truck.png`, and prints where the six pins go on the page
-- `webp.py`: turns those two PNGs into the page's WebP files
+- `build.py`: builds everything above. `blender -b --python build.py -- render` also writes `chassis.png` and `truck.png`, and prints where the six pins sit in the uncropped picture
+- `webp.py`: turns those two PNGs into the page's WebP files, cropped close. Pins on the page are worked out from the same crop box
