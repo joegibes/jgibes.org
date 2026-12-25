@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#090a0d">
+<title>A custom screen for the NSPanel</title>
+<meta name="description" content="Can you put a completely custom interface on a SONOFF NSPanel and run it from Home Assistant? Research, working mockups and a step-by-step plan.">
+<link rel="canonical" href="https://jgibes.org/nspanel/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#090a0d;--surface:#101218;--hover:#181b24;--ink:#e8eaef;--muted:#9ba1b0;--line:#222633;--line2:#353c50;--accent:#7aa2ff;--warn:#f2b45c;--good:#7fd1a0;--sans:"Instrument Sans",-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;scroll-padding-top:4.5rem;overflow-x:clip}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-size:1rem;line-height:1.6}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+section:focus{outline:none}
+.wrap{width:100%;max-width:72rem;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;gap:1.75rem;align-items:center;min-height:3.5rem}
+.word{font:500 1rem var(--mono);color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.toc{display:flex;gap:1.25rem;margin-left:auto;overflow-x:auto;scrollbar-width:none;scroll-target-group:auto}
+.toc a{color:var(--muted);text-decoration:none;font-size:.9rem;white-space:nowrap;padding:.9rem 0;border-bottom:2px solid transparent}
+.toc a:hover{color:var(--ink)}
+.toc a:is(:target-current,.target-current){color:var(--ink);border-bottom-color:var(--accent)}
+h1{font-size:clamp(2.25rem,5.4vw,3.6rem);line-height:1.05;letter-spacing:-.035em;font-weight:600;margin:0;max-width:17ch;text-wrap:balance}
+h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.15;letter-spacing:-.025em;font-weight:600;margin:0 0 .75rem;text-wrap:balance}
+h3{font-size:1.0625rem;font-weight:600;margin:0 0 .3rem;letter-spacing:-.01em}
+p{margin:0 0 1rem;max-width:66ch}
+.lead{color:var(--muted);font-size:1.0625rem}
+main>section{padding-block:clamp(2.75rem,6vw,4.5rem)}
+main>section+section{border-top:1px solid var(--line)}
+.answer{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2.5rem}
+.answer p{color:var(--muted);margin:0}
+code{font:.88em var(--mono);background:var(--surface);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{font:.84rem/1.6 var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.85rem 1rem;overflow-x:auto;margin:.6rem 0 1rem;max-width:100%}
+pre code{background:none;padding:0;font-size:1em;overflow-wrap:normal}
+
+.picker{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.75rem;margin:1.75rem 0 2rem}
+.pick{background:none;border:0;padding:0;text-align:left;cursor:pointer;font-size:.85rem;color:var(--muted);line-height:1.3}
+.pick img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:7px;outline:1px solid var(--line2);outline-offset:0;margin-bottom:.45rem}
+.pick:hover{color:var(--ink)}
+.pick[aria-pressed=true]{color:var(--ink);font-weight:500}
+.pick[aria-pressed=true] img{outline:2px solid var(--accent);outline-offset:2px}
+.stage{display:grid;grid-template-columns:360px minmax(0,1fr);gap:clamp(1.5rem,5vw,4rem);align-items:start}
+.live iframe{display:block;width:360px;height:588px;border:0;background:#08090c}
+.states{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
+.states button{background:var(--surface);border:1px solid var(--line2);border-radius:7px;padding:.45rem .8rem;font-size:.9rem;cursor:pointer;min-height:2.5rem}
+.states button:hover{background:var(--hover)}
+.states button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.info h3{font-size:1.6rem;letter-spacing:-.025em;margin-bottom:.35rem}
+.info .tag{font-size:1.0625rem;color:var(--muted)}
+dl{margin:1.5rem 0 0;display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.7rem 1.25rem}
+dt{color:var(--muted);font-size:.92rem}
+dd{margin:0;max-width:56ch}
+
+.chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;margin:2rem 0}
+.node{border:1px solid var(--line2);border-radius:10px;padding:1rem 1.1rem;background:var(--surface)}
+.node p{color:var(--muted);font-size:.94rem;margin:0}
+.link{display:grid;place-content:center;text-align:center;font:.78rem var(--mono);color:var(--muted);padding:0 .9rem;min-width:7rem}
+.link b{display:block;color:var(--accent);font-size:1.3rem;font-weight:400;line-height:1.2}
+.scroll{overflow-x:auto;margin:1.5rem 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;min-width:44rem}
+th,td{text-align:left;vertical-align:top;padding:.8rem 1.1rem .8rem 0;border-bottom:1px solid var(--line)}
+thead th{color:var(--muted);font-weight:500;font-size:.88rem}
+tbody th{font-weight:600}
+tr.best th::after{content:"Recommended";display:block;color:var(--good);font-size:.8rem;font-weight:500}
+.note{border:1px solid color-mix(in oklab,var(--warn) 45%,var(--line));border-radius:10px;padding:1rem 1.2rem;margin:1.75rem 0;background:color-mix(in oklab,var(--warn) 6%,var(--bg))}
+.note h3{color:var(--warn)}.note p{margin:0;max-width:78ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3.5rem)}
+.two ul{padding-left:1.1rem;margin:.4rem 0 0}.two li{margin-bottom:.5rem}
+
+.steps{list-style:none;padding:0;margin:1.75rem 0 0}
+.steps>li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:0 .9rem;padding:1.25rem 0;border-top:1px solid var(--line)}
+.steps input{width:1.35rem;height:1.35rem;margin:.15rem 0 0;accent-color:var(--accent)}
+.steps label{font-weight:600;font-size:1.0625rem;cursor:pointer}
+.steps .body{grid-column:2;color:var(--muted)}
+.steps .body p{margin:.35rem 0 .6rem}
+.steps li:has(input:checked) label{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.prog{display:flex;gap:1rem;align-items:center;color:var(--muted);font-size:.95rem}
+.prog button,.dlg button{background:none;border:1px solid var(--line2);border-radius:7px;padding:.35rem .75rem;cursor:pointer;font-size:.88rem}
+.board{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:2rem;margin:1.25rem 0;align-items:start}
+.board img{width:100%;border-radius:8px;display:block}
+.pins td:first-child,.pins th:first-child{width:9rem}
+.pins table{min-width:0}
+figcaption,.cap{color:var(--muted);font-size:.85rem;margin-top:.5rem}
+figure{margin:0}
+
+.grid{columns:4 13rem;column-gap:1rem;margin-top:1.75rem}
+.shot{break-inside:avoid;display:block;width:100%;background:none;border:0;padding:0;margin:0 0 1.25rem;text-align:left;cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto;border-radius:8px;outline:1px solid var(--line)}
+.shot b{display:block;font-weight:500;font-size:.92rem;margin-top:.5rem;line-height:1.35}
+.shot span{color:var(--muted);font-size:.85rem;line-height:1.4;display:block}
+.dlg{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#060709;color:var(--ink)}
+.dlg[open]{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
+.dlg:modal{overscroll-behavior:contain;overflow:hidden}
+.dlg::backdrop{background:#060709;overflow:hidden;overscroll-behavior:contain}
+.dbar{display:flex;gap:1rem;align-items:center;padding:.6rem 1rem;font-size:.9rem}
+.dbar .n{font-family:var(--mono);color:var(--muted)}.dbar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dlg.idle{cursor:none}.dlg.idle .dbar:not(:has(:focus-visible)){opacity:0}
+.pill{position:absolute;left:50%;top:1rem;transform:translateX(-50%);padding:.2rem .7rem;border-radius:99px;background:#000b;font-family:var(--mono);font-size:.85rem;pointer-events:none;visibility:hidden}.pill.on{visibility:visible}
+.view{overflow:hidden;position:relative;touch-action:none}
+.view img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;cursor:zoom-in}
+.view.z img{cursor:grab}
+.strip{display:flex;gap:.4rem;overflow-x:auto;padding:.5rem 1rem;scrollbar-width:thin}
+.strip button{border:0;padding:0;flex:0 0 auto;border-radius:4px;opacity:.55}
+.strip button[aria-current=true]{opacity:1;outline:2px solid var(--accent);outline-offset:1px}
+.strip img{height:52px;display:block;border-radius:4px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;padding-block:2rem}
+footer li{margin-bottom:.35rem}footer ul{columns:2 20rem;padding-left:1.1rem}
+@media (max-width:860px){
+ .answer,.two,.stage,.board{grid-template-columns:minmax(0,1fr)}
+ .answer{gap:1.4rem}
+ .live{justify-self:center;width:100%;max-width:360px}
+ .live iframe{width:100%}
+ .chain{grid-template-columns:1fr}.link{padding:.7rem 0}.link b{transform:rotate(90deg)}
+ .board img{max-width:300px}
+ dl{grid-template-columns:1fr;gap:.15rem}dd{margin-bottom:.8rem}
+}
+@media (max-width:640px){.top .wrap{gap:1rem}.toc{margin-left:0}.picker{display:flex;overflow-x:auto;margin-inline:-1.25rem;padding:4px 1.25rem .5rem}.pick{flex:0 0 5.6rem}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="word" href="/">jgibes.org</a>
+<nav class="toc" aria-label="On this page"><a href="#answer">Answer</a><a href="#designs">Designs</a><a href="#how">How it works</a><a href="#steps">Steps</a><a href="#inspiration">Inspiration</a><a href="#questions">Decisions</a></nav></div></header>
+<main class="wrap">
+
+<section id="answer" tabindex="-1">
+<h1>A completely custom screen for the NSPanel</h1>
+<p class="lead" style="margin-top:1.25rem">The SONOFF NSPanel is a wall switch with a 3.5-inch touchscreen. I wanted to know whether I could throw out its interface, design my own, and run it from Home Assistant. Researched in December 2026, before opening the panel.</p>
+<div class="answer">
+<div><h3>Yes, it can be done</h3><p>A new open-source project swaps the screen's firmware for one that shows whatever the panel's main chip draws. The whole interface becomes text files.</p></div>
+<div><h3>The test firmware builds</h3><p>Touch interface, Home Assistant, relays, buttons and sensor compile together, using 64% of the app space. It hasn't run on a panel yet.</p></div>
+<div><h3>The US model is the risk</h3><p>The author only owns the European one. One other person has reported it working on a US panel. Mature firmware is the fallback.</p></div>
+</div>
+</section>
+
+<section id="designs" tabindex="-1">
+<h2>Ten designs to try</h2>
+<p class="lead">These are working mockups at the real size, 320 by 480 pixels, with demo data. Tap, drag, and press the two physical buttons under the screen. The first five are the practical ones, in familiar Home Assistant styles. The rest are more playful.</p>
+<p>I'd start with <strong>Tiles</strong>: lights, heating, chores and scenes are all on one page. <strong>Bubble</strong> is better if you dim a lot, and <strong>Room cards</strong> has the biggest tap targets.</p>
+<div class="picker" id="picker" role="group" aria-label="Choose a design"></div>
+<div class="stage">
+<div class="live"><iframe id="frame" title="Interactive mockup"></iframe>
+<div class="states" id="states" role="group" aria-label="Screen state"><button data-s="home">Home</button><button data-s="idle">Idle</button><button data-s="detail">Detail</button><button data-s="night">Night</button><button data-s="offline">Offline</button></div></div>
+<div class="info" id="info" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="how" tabindex="-1">
+<h2>How a custom screen works</h2>
+<p>The NSPanel is two computers in one case. The screen has its own processor and its own firmware, which is why normal display drivers can't draw on it.</p>
+<div class="chain">
+<div class="node"><h3>Home Assistant</h3><p>Knows every light and sensor. Sends changes to the panel and carries out its taps.</p></div>
+<div class="link"><b aria-hidden="true">⇄</b>Wi-Fi<br>ESPHome API</div>
+<div class="node"><h3>ESP32, the main chip</h3><p>Runs ESPHome. Draws the interface with LVGL. Owns the two buttons and two relays, so they work with the network down.</p></div>
+<div class="link"><b aria-hidden="true">⇄</b>4 Mbaud serial<br>pixels and touch</div>
+<div class="node"><h3>Nextion display</h3><p>Its stock firmware only shows pages made in a Windows editor. The replacement just puts pixels on the glass and reports touches.</p></div>
+</div>
+<h3>The options I compared</h3>
+<div class="scroll"><table>
+<thead><tr><th>Firmware</th><th>What you can design</th><th>US portrait</th><th>Trade-off</th></tr></thead>
+<tbody>
+<tr class="best"><th><a href="https://github.com/ptaru/nspanel-terminal">nspanel-terminal</a> with LVGL</th><td>Anything made of shapes, text and small images</td><td>Ported, one outside report of it working</td><td>About two months old, one maintainer</td></tr>
+<tr><th><a href="https://github.com/happydasch/nspanel_haui">NSPanel HAUI</a></th><td>16 panel types and themes, in a visual editor inside Home Assistant</td><td>Yes</td><td>Polished, but it's their layout</td></tr>
+<tr><th><a href="https://github.com/edwardtfn/NSPanel-Easy">NSPanel Easy</a></th><td>Ready-made pages set up from a form, plus one blank canvas page</td><td>Yes</td><td>The best-documented first flash</td></tr>
+<tr><th><a href="https://github.com/joBr99/nspanel-lovelace-ui">NSPanel Lovelace UI</a></th><td>Cards modelled on Home Assistant's</td><td>Yes</td><td>Uses Tasmota or a third-party ESPHome component</td></tr>
+<tr><th>Your own Nextion file</th><td>Anything the Nextion Editor allows</td><td>Yes</td><td>Manual work in a Windows app, hard to version or automate</td></tr>
+</tbody></table></div>
+<div class="note"><h3>Don't use the v0.8.0 release on a US panel</h3><p>The US example in <code>nspanel-terminal</code> still points at v0.8.0. Its US screen file was built for the wrong startup state, and the changelog says the display rejects it. The fix landed on <code>main</code> on November 14, 2026. Take the component and the screen file from the same <code>main</code> commit.</p></div>
+<div class="two">
+<div><h3>What's cheap to draw</h3><p>The serial link carries about 400 KB a second, and a full screen is 307 KB uncompressed. Runs of one colour compress to almost nothing.</p><ul><li>Flat colour and top-to-bottom gradients: about 14 ms for a whole screen</li><li>Small changes, such as a clock or a slider</li><li>Large type, rounded shapes, arcs and lines</li></ul></div>
+<div><h3>What to avoid</h3><p>Anything where neighbouring pixels keep changing. The screen updates visibly in bands.</p><ul><li>Photos and noise: about 0.8 s for a whole screen</li><li>Side-to-side gradients: about 0.3 s</li><li>Sliding pages, blur, and full-screen animation</li></ul></div>
+</div>
+</section>
+
+<section id="steps" tabindex="-1">
+<h2>Step by step</h2>
+<p class="lead">The order matters: prove the hardware with mature firmware first, so that if the custom screen misbehaves there's a known-good setup to return to. Ticks are saved in this browser.</p>
+<div class="prog"><span id="prog"></span><button id="reset" type="button">Clear ticks</button></div>
+<div class="note"><h3>Mains voltage</h3><p>Never connect the USB adapter while the panel is on mains power. Do all flashing on a desk with the front detached from the wall half. Switch off the breaker and test for voltage before touching the wiring.</p></div>
+<ol class="steps" id="steplist">
+<li><input type="checkbox" id="s1"><label for="s1">Check the wall box</label><div class="body"><p>Plan on hot and neutral in the box; the maker's wiring diagram shows both. The panel is 120 × 74 mm with 83.5 mm screw spacing, the US single-gang pattern. Look for enough depth for its rear housing.</p><p>If this switch feeds smart bulbs, or sits on a dimmer circuit, don't run that load through the relays. They only switch on and off, and cutting power takes smart bulbs offline. Leave the relays unused and let the buttons call Home Assistant.</p></div></li>
+<li><input type="checkbox" id="s2"><label for="s2">Get the tools</label><div class="body"><p>A USB-to-serial adapter set to <strong>3.3 V</strong> (5 V can kill the board), five jumper wires and a small screwdriver. One person's US panel failed at 6% until they changed adapters, so avoid the cheapest one.</p></div></li>
+<li><input type="checkbox" id="s3"><label for="s3">Open it and connect the serial pins</label><div class="body">
+<div class="board"><figure><img src="img/us-board.jpg" width="719" height="958" loading="lazy" alt="US NSPanel circuit board with jumper wires on the 3V3, TX, RX, GND and IO0 pins, next to a USB serial adapter"><figcaption>US board. Photo from <a href="https://github.com/edwardtfn/NSPanel-Easy/blob/main/docs/install.md">NSPanel Easy</a>, MIT licence.</figcaption></figure>
+<div class="pins"><table><thead><tr><th>Panel pin</th><th>Goes to</th></tr></thead><tbody><tr><td>3V3</td><td>Adapter 3.3 V</td></tr><tr><td>TX</td><td>Adapter RX</td></tr><tr><td>RX</td><td>Adapter TX</td></tr><tr><td>GND</td><td>Adapter GND</td></tr><tr><td>IO0</td><td>GND, before power, to enter flashing mode</td></tr></tbody></table>
+<p style="margin-top:1rem">The pins joining the front to the wall half bend easily. Pull straight.</p></div></div></div></li>
+<li><input type="checkbox" id="s4"><label for="s4">Back up the original firmware</label><div class="body"><p>This is the only chance. The backup holds the panel's unique cloud credentials, so keep it private. The connection message also shows the chip revision: the custom firmware expects 3.0 or newer.</p><pre><code>pip install esptool
+esptool --port COM3 read-flash 0 0x400000 nspanel_stock.bin
+esptool --port COM3 verify-flash 0 nspanel_stock.bin</code></pre><p>The screen's own firmware can't be read back, so that half has no backup.</p></div></li>
+<li><input type="checkbox" id="s5"><label for="s5">Flash NSPanel Easy first</label><div class="body"><p>Follow its <a href="https://edwardtfn.github.io/NSPanel-Easy/">install guide</a>. Upload its small Blank screen file, then its US file. Blank goes first because stock screens ship in a mode that makes larger uploads difficult.</p><p>Now test everything: touch in all four corners, both buttons, both relays, Wi-Fi strength at the wall.</p></div></li>
+<li><input type="checkbox" id="s6"><label for="s6">Connect it to Home Assistant</label><div class="body"><p>It should appear under Settings, Devices &amp; services, ESPHome. In the device's options, turn on <strong>Allow the device to perform Home Assistant actions</strong>. Without it, taps do nothing.</p></div></li>
+<li><input type="checkbox" id="s7"><label for="s7">Install the custom firmware over Wi-Fi</label><div class="body"><p>Build on a PC; the compile is about 1,500 files, which is slow on a Raspberry Pi. On Windows use PowerShell, because the ESP-IDF installer failed for me in Git Bash.</p><pre><code>esphome run nspanel.yaml --device nspanel.local</code></pre><p>Set <code>reboot_timeout: 0s</code> under <code>api:</code>. By default ESPHome restarts after 15 minutes without Home Assistant, which is wrong for a light switch.</p></div></li>
+<li><input type="checkbox" id="s8"><label for="s8">Replace the screen's firmware</label><div class="body"><p>Copy <code>terminal-us.tft</code> to <code>/config/www/</code> on Home Assistant, set <code>tft_url</code> to its plain <code>http://</code> address, and call the panel's <code>upload_tft</code> action. The file is only 265 KB. Don't cut the power while it runs.</p><p>"System data ERROR!" on the screen means an incomplete upload. NSPanel Easy's guide says a later complete upload clears it.</p></div></li>
+<li><input type="checkbox" id="s9"><label for="s9">Build the chosen design, then mount it</label><div class="body"><p>Every later change goes over Wi-Fi. Before mounting, unplug Home Assistant and confirm the physical buttons still do their job.</p></div></li>
+</ol>
+</section>
+
+<section id="inspiration" tabindex="-1">
+<h2>Where the ideas came from</h2>
+<p class="lead">Mostly clean, practical Home Assistant dashboards. The pictures are limited to projects with an open licence; the Reddit posts are links.</p>
+<div class="two" style="margin-top:1.5rem"><div><h3>What works at this size</h3><ul><li>Each control doubles as its own level bar</li><li>Labels right above the two physical buttons</li><li>Quiet by default, bright only when something is on or wrong</li><li>Everything on one page, with no scrolling</li></ul></div>
+<div><h3>Popular posts on r/homeassistant this year</h3><ul>
+<li><a href="https://www.reddit.com/r/homeassistant/comments/1yop4cb/built_a_new_kitchen_dashboard/">Portrait kitchen wall dashboard</a></li>
+<li><a href="https://www.reddit.com/r/homeassistant/comments/1y9carl/my_first_home_assistant_dashboard_built_with/">flatwhite-ha, warm cream and amber</a></li>
+<li><a href="https://www.reddit.com/r/homeassistant/comments/1yq7o31/i_finally_got_my_home_assistant_dashboard_the_way/">Origami, thin outlines and segmented buttons</a></li>
+<li><a href="https://www.reddit.com/r/homeassistant/comments/1qs8l7d/my_mobile_dashboard_i_tried_to_build_an_applike/">App-like phone dashboard</a></li>
+<li><a href="https://www.reddit.com/r/homeassistant/comments/1xrwwrb/mobile_dashboard_part_3_the_full_bubblification/">Phone dashboard built on Bubble Card</a></li>
+<li><a href="https://www.reddit.com/r/homeassistant/comments/1ubzoso/mobile_dashboard/">Rooms that expand in place</a></li></ul></div></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="questions" tabindex="-1">
+<h2>Still to decide</h2>
+<div class="two">
+<div><h3>About the wall</h3><ul><li>Which room, and what does that switch control now?</li><li>Is there a neutral wire, and room in the box?</li><li>Should the relays switch real wiring, or stay unused?</li></ul></div>
+<div><h3>About the screen</h3><ul><li>One design, or an idle face from one and controls from another?</li><li>Is it for one room or the whole house?</li><li>What should each physical button do on tap and on hold?</li><li>Should it go dark at night, or wake when someone walks by?</li></ul></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><h3 style="color:var(--ink)">Sources</h3><ul>
+<li><a href="https://github.com/ptaru/nspanel-terminal">nspanel-terminal</a>: source, changelog, protocol and recovery notes</li>
+<li><a href="https://github.com/edwardtfn/NSPanel-Easy">NSPanel Easy</a>: wiring, backup, upload and model notes</li>
+<li><a href="https://github.com/happydasch/nspanel_haui">NSPanel HAUI</a></li>
+<li><a href="https://github.com/joBr99/nspanel-lovelace-ui">NSPanel Lovelace UI</a></li>
+<li><a href="https://community.home-assistant.io/t/332962">Home Assistant forum: the main NSPanel thread</a></li>
+<li><a href="https://community.home-assistant.io/t/500577">Home Assistant forum: the blueprint thread</a></li>
+<li><a href="https://community.home-assistant.io/t/nspanel-not-flashing-over-uart/421515">Home Assistant forum: US panel not flashing</a></li>
+<li><a href="https://blakadder.com/nspanel-teardown/">Blakadder: NSPanel teardown</a></li>
+<li><a href="https://esphome.io/components/lvgl/">ESPHome: LVGL</a> and <a href="https://esphome.io/components/api/">API</a></li>
+</ul><p style="margin-top:1rem">Not affiliated with SONOFF or Nextion. Draw times are calculated from the display protocol, not measured on a panel.</p></div></footer>
+
+<dialog class="dlg" id="dlg" closedby="any" aria-label="Image viewer">
+<div class="dbar"><span class="n" id="dn"></span><span class="t" id="dt"></span><a id="ds" target="_blank" rel="noopener">Source</a><button id="dp" aria-label="Previous image">←</button><button id="dx" aria-label="Next image">→</button><button id="dc">Close</button></div>
+<div class="view" id="view"><img id="dimg" alt="" draggable="false"></div>
+<div class="pill" id="pill" aria-hidden="true"></div>
+<div class="strip" id="strip"></div>
+</dialog>
+
+<script id="data" type="application/json">{"designs": [{"slug": "tiles", "name": "Tiles", "tagline": "Every control on one dark screen, in Home Assistant’s own style.", "idea": "All six lights, heating, vacuum, litter box and both scenes sit on one page. Tap a tile to switch it, drag across it to dim, hold for a full-height slider with presets.", "bestFor": "Doing anything in one tap, with nothing to learn if you use the Home Assistant app", "tradeoffs": "The densest screen here, so it reads worst from across the room. Tiles sit close together.", "physicalButtons": "Left: switches the Hall relay. Right: switches the Living room relay; hold for Lights out. Both presses run on the panel itself, so they work offline.", "effort": "Small", "wire": "At least 126 ms to send the home screen"}, {"slug": "mushroom", "name": "Mushroom", "tagline": "White cards with a slider on each light, like the popular Mushroom cards.", "idea": "Status chips on top, four light cards with their own slider, then heating, the unavailable light and two scenes. Hold a light for the tall slider.", "bestFor": "Bright rooms, and matching a Mushroom dashboard on a phone", "tradeoffs": "A light screen glows in the evening, so it needs the dark night version. Sliders are 48 px tall.", "physicalButtons": "Left: switches the Hall relay. Right: switches the Living room relay; hold for Lights out. Both presses run on the panel itself, so they work offline.", "effort": "Small", "wire": "At least 124 ms to send the home screen"}, {"slug": "bubble", "name": "Bubble", "tagline": "Each room is one wide pill: tap the icon to switch, drag to dim.", "idea": "Full-width pills after Bubble Card, with a pop-up for each room and one for the house: heating, scenes, vacuum and litter box.", "bestFor": "Dimming often, with the largest drag targets of the set", "tradeoffs": "Heating and scenes are one tap away, in the House pop-up. The hall is only on the left button.", "physicalButtons": "Left: switches the Hall relay. Right: switches the Living room relay; hold for Lights out. Both presses run on the panel itself, so they work offline.", "effort": "Small", "wire": "At least 104 ms to send the home screen"}, {"slug": "room-cards", "name": "Room cards", "tagline": "Six big room cards. Tap the icon to switch, tap the card for that room’s page.", "idea": "Room first, after the dark room-card dashboards people share. The room page uses large step buttons, with no sliders at all.", "bestFor": "Reliable taps on a small touchscreen, and guests", "tradeoffs": "No drag to dim from the home screen. Changing brightness takes a page change.", "physicalButtons": "Left: switches the Hall relay. Right: switches the Living room relay; hold for Lights out. Both presses run on the panel itself, so they work offline.", "effort": "Small", "wire": "At least 113 ms to send the home screen"}, {"slug": "material", "name": "Material", "tagline": "Material 3 Expressive: one big slider, shape-changing tiles, three tabs.", "idea": "The large slider always controls the room you touched last. Lights, Climate and Home are tabs along the bottom. Colours were generated from one green seed, so any other colour is a quick swap.", "bestFor": "Looking current and friendly while covering everything", "tradeoffs": "The tab bar and the button labels together use the bottom quarter of the screen. No springy motion on this hardware.", "physicalButtons": "Left: switches the Hall relay. Right: switches the Living room relay; hold for Lights out. Both presses run on the panel itself, so they work offline.", "effort": "Medium", "wire": "At least 106 ms to send the home screen"}, {"slug": "dial", "name": "Dial", "tagline": "One large ring for whatever you pick: heat, brightness or volume.", "idea": "Drag the ring, or use − and +. Tap the middle to switch a light or change heating mode. Holding a physical button puts its light on the dial.", "bestFor": "Replacing a thermostat", "tradeoffs": "One thing at a time. Drag accuracy near the ring’s ends needs testing on the real touchscreen.", "physicalButtons": "Left: switches the Hall relay; hold to put Hall on the dial. Right: the same for Living room. Presses work offline.", "effort": "Medium", "wire": "At least 85 ms to send the home screen"}, {"slug": "mixer", "name": "Mixer", "tagline": "A fader for each room and pads for scenes.", "idea": "Drag faders as on a mixing desk. The hall has no fader because it lives on the left button. The unavailable light is taped over.", "bestFor": "Setting several rooms quickly", "tradeoffs": "Five faders leave each one 60 px wide. Colour temperature is on a second page.", "physicalButtons": "Left: switches the Hall relay. Right: switches the Living room relay; hold for Lights out. Both presses run on the panel itself, so they work offline.", "effort": "Medium", "wire": "At least 84 ms to send the home screen"}, {"slug": "dollhouse", "name": "Dollhouse", "tagline": "A cutaway house whose rooms glow at their real brightness.", "idea": "Tap a room to switch its light, hold it to dim. The attic shows the heating and the vacuum appears in the room it is cleaning.", "bestFor": "Seeing the whole house at a glance", "tradeoffs": "Tied to one floor plan, so a changed room means new artwork. Holding to dim is hidden until learned.", "physicalButtons": "Left: switches the Hall relay. Right: switches the Living room relay; hold for Lights out. Both presses run on the panel itself, so they work offline.", "effort": "Large", "wire": "At least 112 ms to send the home screen"}, {"slug": "plain-words", "name": "Plain words", "tagline": "The house as a few sentences, where every underlined word is a control.", "idea": "A brighter room is set in heavier type. Rooms in the same state share a sentence, so the text gets shorter as the house gets quieter.", "bestFor": "A calm wall that anyone can read", "tradeoffs": "Two taps to change a room. Word targets shift as the text reflows. Needs four font weights in flash.", "physicalButtons": "Left: switches the Hall relay. Right: switches the Living room relay; hold for Lights out. Both presses run on the panel itself, so they work offline.", "effort": "Medium", "wire": "At least 127 ms to send the home screen"}, {"slug": "house-cat", "name": "House cat", "tagline": "A pixel cat that shows you what needs doing.", "idea": "It sits by the litter box when that is full, by the sofa when the vacuum is stuck, and naps when all is well. Lights, heating and scenes are below.", "bestFor": "Noticing chores", "tradeoffs": "Lights are one page away. The cat takes up half the screen.", "physicalButtons": "Left: switches the Hall relay. Right: switches the Living room relay; hold for Lights out. Both presses run on the panel itself, so they work offline.", "effort": "Medium", "wire": "At least 91 ms to send the home screen"}], "gallery": [{"src": "img/ha-minimalist-ui-home.webp", "w": 384, "h": 744, "title": "UI Lovelace Minimalist", "idea": "Two columns of soft cards with an icon, a name and a state.", "credit": "UI Lovelace Minimalist, MIT", "page": "https://github.com/UI-Lovelace-Minimalist/UI"}, {"src": "img/ha-community-elstar-phone-dark.webp", "w": 1400, "h": 748, "title": "Elstar, dark", "idea": "Scenes first, then three big numbers, then wide dimmer bars.", "credit": "Mrtnvw, MIT", "page": "https://github.com/Mrtnvw/elstar-dashboard"}, {"src": "img/ha-community-ha-hearth.webp", "w": 1400, "h": 854, "title": "ha-hearth", "idea": "Thin gold outlines mark what's on. Nothing glares at night.", "credit": "knowald, MIT", "page": "https://github.com/knowald/ha-hearth"}, {"src": "img/ha-bubble-card-mobile.webp", "w": 1400, "h": 365, "title": "Bubble Card", "idea": "The whole row is the dimmer, so there's no thin slider to miss.", "credit": "Bubble Card, MIT", "page": "https://github.com/Clooos/Bubble-Card"}, {"src": "img/nspanel-easy-us-light.webp", "w": 317, "h": 476, "title": "NSPanel Easy, US light page", "idea": "One control takes over the screen when you're adjusting it.", "credit": "NSPanel Easy, MIT", "page": "https://github.com/edwardtfn/NSPanel-Easy"}, {"src": "img/ha-mushroom-cards.webp", "w": 974, "h": 706, "title": "Mushroom", "idea": "Round icons, short labels and thick fill bars.", "credit": "piitaya, Apache-2.0", "page": "https://github.com/piitaya/lovelace-mushroom"}, {"src": "img/tessera-guition-home.webp", "w": 1400, "h": 1050, "title": "Tessera on a 4-inch panel", "idea": "Proof that ESPHome and LVGL can look this tidy on real hardware.", "credit": "MaxGramser, AGPL-3.0", "page": "https://github.com/MaxGramser/homeassistant_espscreen"}, {"src": "img/ha-community-elstar-phone-light.webp", "w": 1400, "h": 748, "title": "Elstar, light", "idea": "Heating as a list: room name, minus, temperature, plus.", "credit": "Mrtnvw, MIT", "page": "https://github.com/Mrtnvw/elstar-dashboard"}, {"src": "img/nspanel-haui-hero.webp", "w": 1400, "h": 532, "title": "NSPanel HAUI", "idea": "The strongest ready-made option, running on both panel shapes.", "credit": "NSPanel HAUI, MIT", "page": "https://github.com/happydasch/nspanel_haui"}, {"src": "img/tessera-guition-light.webp", "w": 1400, "h": 1050, "title": "Tessera light controls", "idea": "Two fat sliders and nothing else on the page.", "credit": "MaxGramser, AGPL-3.0", "page": "https://github.com/MaxGramser/homeassistant_espscreen"}, {"src": "img/nspanel-lovelace-ui-us-portrait.webp", "w": 1264, "h": 477, "title": "NSPanel Lovelace UI, US portrait", "idea": "What the panel's own fonts and icons look like at this size.", "credit": "NSPanel Lovelace UI, GPL-3.0", "page": "https://github.com/joBr99/nspanel-lovelace-ui"}]}</script>
+<script type="module">
+const {designs,gallery}=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id),el=(t,p={},...k)=>{const n=Object.assign(document.createElement(t),p);n.append(...k);return n};
+/* designs */
+let cur=designs.find(d=>location.hash.slice(1)==='design-'+d.slug)||designs[0],state='home';
+function show(){
+  $('frame').src=`mockups/${cur.slug}/?state=${state}`;$('frame').title=cur.name+' mockup';
+  for(const b of $('picker').children)b.setAttribute('aria-pressed',b.dataset.slug===cur.slug);
+  for(const b of $('states').children)b.setAttribute('aria-pressed',b.dataset.s===state);
+}
+function info(){
+  const rows=[['Idea',cur.idea],['Physical buttons',cur.physicalButtons],['Best for',cur.bestFor],['Watch out for',cur.tradeoffs],['Work to build',cur.effort],['Full redraw',cur.wire]];
+  $('info').replaceChildren(el('h3',{textContent:cur.name}),el('p',{className:'tag',textContent:cur.tagline}),
+    el('dl',{},...rows.filter(r=>r[1]).flatMap(([a,b])=>[el('dt',{textContent:a}),el('dd',{textContent:b})])));
+}
+for(const d of designs){const b=el('button',{className:'pick',type:'button'},el('img',{src:`shots/${d.slug}-home.png`,alt:'',width:320,height:480,loading:'lazy'}),d.name);
+  b.dataset.slug=d.slug;b.onclick=()=>{cur=d;state='home';show();info()};$('picker').append(b)}
+$('states').onclick=e=>{const s=e.target.dataset.s;if(s){state=s;show()}};
+show();info();
+/* checklist */
+const KEY='nspanel-steps',boxes=[...document.querySelectorAll('#steplist input')];
+let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
+const prog=()=>{$('prog').textContent=`${boxes.filter(b=>b.checked).length} of ${boxes.length} done`;try{localStorage.setItem(KEY,JSON.stringify(boxes.filter(b=>b.checked).map(b=>b.id)))}catch{}};
+boxes.forEach(b=>{b.checked=saved.includes(b.id);b.onchange=prog});prog();
+$('reset').onclick=()=>{boxes.forEach(b=>b.checked=false);prog()};
+/* table of contents */
+if(CSS.supports('scroll-target-group: auto')){const sync=()=>{const c=document.querySelector('.toc a:target-current');document.querySelectorAll('.toc a').forEach(a=>a.setAttribute('aria-current',a===c?'true':'false'))};sync();document.addEventListener('scrollend',sync)}
+else{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.toc a').forEach(a=>{const on=a.hash==='#'+e.target.id;a.classList.toggle('target-current',on);a.setAttribute('aria-current',on)})}),{rootMargin:'-50% 0px -50% 0px'});document.querySelectorAll('main section').forEach(s=>o.observe(s))}
+/* gallery and lightbox */
+const dlg=$('dlg'),view=$('view'),img=$('dimg');let i=0,z=null,base=1,s=1,x=0,y=0,opener;
+gallery.forEach((g,n)=>{
+  const b=el('button',{className:'shot',type:'button'},el('img',{src:g.src,width:g.w,height:g.h,loading:'lazy',alt:g.title}),el('b',{textContent:g.title}),el('span',{textContent:g.idea}),el('span',{textContent:g.credit}));
+  b.onclick=()=>{opener=b;dlg.showModal();wake();go(n)};$('grid').append(b);
+  const t=el('button',{type:'button',ariaLabel:g.title},el('img',{src:g.src,alt:'',loading:'lazy'}));t.onclick=()=>go(n,true);$('strip').append(t)});
+const clamp=()=>{const W=view.clientWidth,H=view.clientHeight,w=gallery[i].w*s,h=gallery[i].h*s;x=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,x));y=h<=H?(H-h)/2:Math.min(0,Math.max(H-h,y));img.style.transform=`translate(${x}px,${y}px) scale(${s})`};
+const fit=()=>Math.min(view.clientWidth/gallery[i].w,view.clientHeight/gallery[i].h);
+function rest(){z=null;view.classList.remove('z');s=base=Math.min(1,fit());x=y=0;clamp()}
+function zoomAt(ns,cx,cy){ns=Math.min(6,Math.max(Math.min(base,.2),ns));x=cx-(cx-x)*ns/s;y=cy-(cy-y)*ns/s;s=ns;z=true;view.classList.add('z');clamp()}
+function go(n,smooth){i=(n+gallery.length)%gallery.length;const g=gallery[i];img.src=g.src;img.alt=g.title;img.style.width=g.w+'px';img.style.height=g.h+'px';$('dn').textContent=`${i+1} / ${gallery.length}`;$('dt').textContent=`${g.title}. ${g.credit}`;$('ds').href=g.page;
+  [...$('strip').children].forEach((c,k)=>c.setAttribute('aria-current',k===i));const c=$('strip').children[i];$('strip').scrollTo({left:c.offsetLeft-($('strip').clientWidth-c.offsetWidth)/2,behavior:smooth?'smooth':'instant'});rest();
+  for(const k of[1,2,-1])new Image().src=gallery[(i+k+gallery.length)%gallery.length].src}
+$('dp').onclick=()=>go(i-1);$('dx').onclick=()=>go(i+1);$('dc').onclick=()=>dlg.close();
+view.addEventListener('wheel',e=>{e.preventDefault();if(z){const r=view.getBoundingClientRect();zoomAt(s*(e.deltaY<0?1.15:1/1.15),e.clientX-r.left,e.clientY-r.top)}else go(i+(e.deltaY>0?1:-1))},{passive:false});
+$('strip').addEventListener('wheel',e=>{e.preventDefault();$('strip').scrollLeft+=e.deltaY||e.deltaX},{passive:false});
+let drag=null;
+view.addEventListener('pointerdown',e=>{if(e.button)return;drag={px:e.clientX,py:e.clientY,x,y,moved:false,on:e.target===img};view.setPointerCapture(e.pointerId)});
+view.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.px,dy=e.clientY-drag.py;if(Math.hypot(dx,dy)>5)drag.moved=true;if(drag.moved&&z){x=drag.x+dx;y=drag.y+dy;clamp()}});
+view.addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d)return;const dx=e.clientX-d.px;if(d.moved){if(!z&&e.pointerType==='touch'&&Math.abs(dx)>40)go(i+(dx<0?1:-1));return}
+  if(!d.on)return dlg.close();if(z)return rest();const r=view.getBoundingClientRect(),f=fit();zoomAt(base<1?1:f,e.clientX-r.left,e.clientY-r.top)});
+view.addEventListener('pointercancel',()=>drag=null);
+dlg.addEventListener('keydown',e=>{const k=e.key,c=[view.clientWidth/2,view.clientHeight/2];const m={ArrowLeft:()=>go(i-1),ArrowUp:()=>go(i-1),ArrowRight:()=>go(i+1),ArrowDown:()=>go(i+1),Home:()=>go(0),End:()=>go(gallery.length-1),'+':()=>zoomAt(s*1.25,...c),'=':()=>zoomAt(s*1.25,...c),'-':()=>zoomAt(s/1.25,...c),a:()=>zoomAt(s===1?fit():1,...c)}[k];if(m){e.preventDefault();m()}});
+dlg.addEventListener('close',()=>{img.removeAttribute('src');opener?.focus({preventScroll:true})});
+if(!('closedBy' in HTMLDialogElement.prototype))dlg.addEventListener('click',e=>{if(e.target!==dlg)return;const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()});
+addEventListener('resize',()=>{if(dlg.open)rest()});
+/* controls fade when the pointer rests; arrow keys then flash only the counter */
+let idle,flash;const wake=()=>{dlg.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>dlg.classList.add('idle'),2500)};
+for(const t of['pointermove','pointerdown'])dlg.addEventListener(t,wake);
+dlg.addEventListener('keydown',()=>{if(!dlg.classList.contains('idle'))return;$('pill').textContent=$('dn').textContent;$('pill').classList.add('on');clearTimeout(flash);flash=setTimeout(()=>$('pill').classList.remove('on'),700)});
+dlg.addEventListener('close',()=>{clearTimeout(idle);clearTimeout(flash);$('pill').classList.remove('on')});
+</script>
+</body>
+</html>
