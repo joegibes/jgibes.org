@@ -50,7 +50,33 @@ pre code{background:none;padding:0;font-size:1em;overflow-wrap:normal}
 .pick[aria-pressed=true]{color:var(--ink);font-weight:500}
 .pick[aria-pressed=true] img{outline:2px solid var(--accent);outline-offset:2px}
 .stage{display:grid;grid-template-columns:360px minmax(0,1fr);gap:clamp(1.5rem,5vw,4rem);align-items:start}
-.live iframe{display:block;width:360px;height:588px;border:0;background:#08090c}
+.live iframe{display:block;width:100%;height:100%;border:0;background:#08090c}
+.scene{position:relative;height:588px;overflow:hidden}
+.rig{position:absolute;top:0;left:50%;width:360px;height:100%;margin-left:-180px}
+.glass{width:360px;height:100%}
+.hw{display:none}
+.scene:not([data-view=screen]){border-radius:14px}
+.scene:not([data-view=screen]) .glass{position:absolute;top:0;left:0;width:320px;height:480px;transform-origin:0 0}
+.glare{position:absolute;inset:0;pointer-events:none}
+.scene:not([data-view=screen]) .hw{display:block;position:absolute;top:0;left:0;width:150px;height:90px;transform-origin:0 0;padding:0;border:0;border-radius:3px;background:none;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+.hw.down{background:#0004!important}
+.hw:focus-visible{outline:3px solid #4da3ff;outline-offset:-3px}
+.scene[data-view=wall] .rig{background:url(img/panel-wall.webp) 0 0/360px 588px}
+.scene[data-view=wall] .glass{transform:matrix3d(0.68906992,0.0020475978,0,8.8502356e-06,0.00076419888,0.68064632,0,4.8599754e-06,0,0,1,0,69.51875,86.770833,0,1)}
+.scene[data-view=wall] .glare{clip-path:polygon(25.2px 41.3px,193.7px 41.9px,109.6px 456.3px,25.7px 456.7px);background:linear-gradient(rgb(255 255 255/0.2) 41px,rgb(255 255 255/0) 457px)}
+.scene[data-view=wall] .hw:nth-of-type(1){transform:matrix3d(1.0060894,0.0091953421,0,2.4245996e-05,0.001343222,0.94444317,0,7.5534406e-06,0,0,1,0,27.5625,463.76458,0,1)}
+.scene[data-view=wall] .hw:nth-of-type(2){transform:matrix3d(1.0125742,0.0054527036,0,1.618123e-05,0,0.93689815,0,0,0,0,1,0,179.66667,463.45833,0,1)}
+.scene[data-view=angle] .rig{background:url(img/panel-angle.webp) 0 0/360px 588px}
+.scene[data-view=angle] .glass{transform:matrix3d(0.48338677,-0.072622415,0,-0.00011736141,-0.0026130302,0.67522123,0,-1.4807979e-05,0,0,1,0,57.515,95.0765,0,1)}
+.scene[data-view=angle] .glare{clip-path:polygon(26.4px 54.3px,173.7px 34.3px,93.3px 465.5px,25.1px 468.0px);background:linear-gradient(rgb(255 255 255/0.165) 34px,rgb(255 255 255/0.043) 468px)}
+.scene[data-view=angle] .hw:nth-of-type(1){transform:matrix3d(0.70871515,-0.10978756,0,-0.0001810078,-0.0034076475,0.95452226,0,-1.9997035e-05,0,0,1,0,25.0925,475.1075,0,1)}
+.scene[data-view=angle] .hw:nth-of-type(2){transform:matrix3d(0.74035138,-0.1175208,0,-0.00019442786,0.0033270208,1.0086245,0,2.9718003e-05,0,0,1,0,136.508,471.4395,0,1)}
+.side{position:relative}
+.side .info h3{padding-right:12.5rem}
+.views{position:absolute;top:.1rem;right:0;display:flex;padding:3px;border-radius:9px;background:var(--surface);border:1px solid var(--line2)}
+.views button{background:none;border:0;border-radius:6px;padding:.3rem .7rem;font-size:.88rem;color:var(--muted);cursor:pointer}
+.views button:hover{color:var(--ink)}
+.views button[aria-pressed=true]{background:var(--hover);color:var(--ink)}
 .states{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
 .states button{background:var(--surface);border:1px solid var(--line2);border-radius:7px;padding:.45rem .8rem;font-size:.9rem;cursor:pointer;min-height:2.5rem}
 .states button:hover{background:var(--hover)}
@@ -119,7 +145,6 @@ footer li{margin-bottom:.35rem}footer ul{columns:2 20rem;padding-left:1.1rem}
  .answer,.two,.stage,.board{grid-template-columns:minmax(0,1fr)}
  .answer{gap:1.4rem}
  .live{justify-self:center;width:100%;max-width:360px}
- .live iframe{width:100%}
  .chain{grid-template-columns:1fr}.link{padding:.7rem 0}.link b{transform:rotate(90deg)}
  .board img{max-width:300px}
  dl{grid-template-columns:1fr;gap:.15rem}dd{margin-bottom:.8rem}
@@ -148,9 +173,10 @@ footer li{margin-bottom:.35rem}footer ul{columns:2 20rem;padding-left:1.1rem}
 <p>I'd start with <strong>Tiles</strong>: lights, heating, chores and scenes are all on one page. <strong>Bubble</strong> is better if you dim a lot, and <strong>Room cards</strong> has the biggest tap targets.</p>
 <div class="picker" id="picker" role="group" aria-label="Choose a design"></div>
 <div class="stage">
-<div class="live"><iframe id="frame" title="Interactive mockup"></iframe>
+<div class="live"><div class="scene" id="scene" data-view="screen"><div class="rig"><div class="glass"><iframe id="frame" title="Interactive mockup"></iframe></div><div class="glare"></div><button class="hw" type="button" aria-label="Left physical button"></button><button class="hw" type="button" aria-label="Right physical button"></button></div></div>
 <div class="states" id="states" role="group" aria-label="Screen state"><button data-s="home">Home</button><button data-s="idle">Idle</button><button data-s="detail">Detail</button><button data-s="night">Night</button><button data-s="offline">Offline</button></div></div>
-<div class="info" id="info" aria-live="polite"></div>
+<div class="side"><div class="views" id="views" role="group" aria-label="View"><button type="button" data-v="screen" aria-pressed="true">Screen</button><button type="button" data-v="wall" aria-pressed="false">Wall</button><button type="button" data-v="angle" aria-pressed="false">Angle</button></div>
+<div class="info" id="info" aria-live="polite"></div></div>
 </div>
 </section>
 
@@ -265,6 +291,14 @@ for(const d of designs){const b=el('button',{className:'pick',type:'button'},el(
   b.dataset.slug=d.slug;b.onclick=()=>{cur=d;state='home';show();info()};$('picker').append(b)}
 $('states').onclick=e=>{const s=e.target.dataset.s;if(s){state=s;show()}};
 show();info();
+/* same live mockup, shown flat or on a photo of the panel; "bare" leaves only its screen */
+$('views').onclick=e=>{const v=e.target.dataset.v;if(!v)return;$('scene').dataset.view=v;
+  $('frame').contentDocument?.documentElement.classList.toggle('bare',v!=='screen');
+  for(const b of $('views').children)b.setAttribute('aria-pressed',b.dataset.v===v)};
+document.querySelectorAll('.hw').forEach((b,n)=>{let t,held;const press=h=>$('frame').contentWindow.press?.(n,h),up=()=>{b.classList.remove('down');clearTimeout(t)};
+  b.onpointerdown=e=>{if(e.button)return;b.setPointerCapture(e.pointerId);b.classList.add('down');held=false;t=setTimeout(()=>{held=true;press(true)},600)};
+  b.onpointerup=()=>{if(!b.classList.contains('down'))return;up();if(!held)press(false)};
+  b.onpointercancel=up;b.onclick=e=>{if(e.detail===0)press(false)};b.oncontextmenu=e=>e.preventDefault()});
 /* checklist */
 const KEY='nspanel-steps',boxes=[...document.querySelectorAll('#steplist input')];
 let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY))||[]}catch{}

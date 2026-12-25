@@ -40,7 +40,7 @@ body{display:flex;flex-direction:column;align-items:center;min-height:100vh;padd
 .ck{position:absolute;left:0;right:0;text-align:center;font-size:116px;line-height:110px;font-weight:600;letter-spacing:-5px}
 .bs{position:absolute;left:96px;width:128px;height:256px;border-radius:34px;background:var(--ams);overflow:hidden}.bs i{position:absolute;left:0;right:0;bottom:0;background:var(--am)}.bs i::after{content:"";position:absolute;left:46px;top:9px;width:36px;height:5px;border-radius:3px;background:var(--cd)}
 #s .rnd{position:absolute;width:64px;height:64px;border-radius:32px;background:var(--cd);border:1px solid var(--ln);text-align:center;font-size:30px;line-height:62px}
-</style><style>html{background:#08090c!important}#modes{display:none!important}</style></head><body><script>
+</style><style>html{background:#08090c!important}#modes{display:none!important}</style><script>if(frameElement&&frameElement.closest('[data-view]').dataset.view!='screen')document.documentElement.classList.add('bare')</script></head><body><script>
 // Shared mock house, gestures and panel frame. No look lives here: each mockup draws its own screen.
 const $=q=>document.querySelector(q), Q=new URLSearchParams(location.search);
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
