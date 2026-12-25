@@ -552,9 +552,9 @@ g = bpy.data.meshes.new('Shadow'); g.from_pydata([(-60, -60, 0), (60, -60, 0), (
 go = bpy.data.objects.new('Shadow', g); LX.objects.link(go); go.is_shadow_catcher = True; go.visible_glossy = False
 
 S.render.engine = 'CYCLES'; cy = S.cycles
-cy.use_adaptive_sampling = True; cy.adaptive_threshold = .02; cy.adaptive_min_samples = 32; S.render.use_persistent_data = True
+cy.use_adaptive_sampling = True; cy.adaptive_threshold = .02; cy.adaptive_min_samples = 16; S.render.use_persistent_data = True
 cy.max_bounces = 10; cy.diffuse_bounces = 4; cy.glossy_bounces = 5; cy.transmission_bounces = 8; cy.transparent_max_bounces = 12
-cy.caustics_reflective = cy.caustics_refractive = False; cy.blur_glossy = .3; cy.sample_clamp_indirect = 8; cy.use_light_tree = True
+cy.caustics_reflective = cy.caustics_refractive = False; cy.blur_glossy = .3; cy.sample_clamp_indirect = 8; cy.use_light_tree = cy.use_auto_tile = False    # both only slow down five lights at this size
 def use_gpu():
     """RTX rendering with NVIDIA's OptiX denoiser. Falls back to the CPU and Intel's denoiser."""
     cy.use_denoising = True; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
@@ -581,14 +581,44 @@ def tris():
     for k, c in (('Chassis', CH), ('Body', BODY)):
         for o in c.all_objects: r[k] += sum(len(p.vertices) - 2 for p in o.data.polygons)
     return r
-def render(path, body, scale=200, samples=512):
-    BODY.hide_render = not body                             # the bare chassis is black, so it gets more light
-    k = 'full' if body else 'bare'
+def set_light(k):
     for l in bpy.data.lights: l.energy = l[k]
     for m in GLOW: next(n for n in m.node_tree.nodes if n.type == 'EMISSION').inputs['Strength'].default_value = m[k]
+def render(path, body, scale=200, samples=64):
+    BODY.hide_render = not body                             # the bare chassis is black, so it gets more light
+    set_light('full' if body else 'bare')
     S.render.resolution_percentage = scale; S.cycles.samples = samples
     S.render.filepath = path; bpy.ops.render.render(write_still=True); S.render.filepath = '//'; BODY.hide_render = False
     S.render.resolution_percentage = 100
+PARTS = {'servo': ('Servo', ()), 'front-axle': ('Front axle', ('Lower link', 'Upper link', 'Front shock')), 'battery': ('Battery', ()), 'gearbox': ('Gearbox', ()),
+         'driveshafts': ('Driveshafts', ()), 'rear-axle': ('Rear axle', ('Leaf', 'Clamp bolt', 'Rear shock'))}
+def render_parts(folder, names=PARTS):
+    """One picture per part, lined up with chassis.png. Each part is lit on its own, since the frame's shadow would
+    leave the lower ones black. Axles and driveshafts also get a little more exposure."""
+    obs = list(CH.all_objects); go.hide_render = True
+    for n in names:
+        c, skip = PARTS[n]; keep = {o for o in bpy.data.collections[c].all_objects if not o.name.startswith(skip or ('-',))}
+        dark = 'axle' in n or n == 'driveshafts'
+        for o in obs: o.hide_render = o not in keep
+        S.view_settings.exposure = .5 if dark else 0
+        render(os.path.join(folder, f'part-{n}.png'), False)
+    for o in obs: o.hide_render = False
+    S.view_settings.exposure = 0
+    go.hide_render = False
+MM = 8.5                          # pixels per millimetre in the two square-on views
+def render_views(folder):
+    """Square-on side and front of the whole truck, to the same scale, for the size drawings."""
+    r = S.render; old = r.resolution_x, r.resolution_y; go.hide_render = True; set_light('full'); S.cycles.samples = 64
+    soft = [o for o in LX.objects if o.type == 'LIGHT' and o.visible_glossy]
+    for o in soft: o.visible_glossy = False    # flat doors would mirror the edges of the lamps
+    S.view_settings.exposure = .5
+    for n, at, rot, w in (('side', (200, 11.8, 8), (90, 0, 90), 400), ('front', (0, -200, 8), (90, 0, 0), 200)):
+        cd = bpy.data.cameras.new(n); o = bpy.data.objects.new(n, cd); S.collection.objects.link(o); cd.type = 'ORTHO'; cd.clip_end = 1000
+        o.location = at; o.rotation_euler = [math.radians(a) for a in rot]; r.resolution_x, r.resolution_y = int(w * MM), int(180 * MM); cd.ortho_scale = max(w, 180) / 10
+        S.camera = o; r.filepath = os.path.join(folder, n + '.png'); bpy.ops.render.render(write_still=True); bpy.data.objects.remove(o); bpy.data.cameras.remove(cd)
+    S.camera = cam; r.filepath = '//'; r.resolution_x, r.resolution_y = old; go.hide_render = False
+    S.view_settings.exposure = 0
+    for o in soft: o.visible_glossy = True
 def export(folder):
     """Write mn82.glb (in metres) and mn82.blend."""
     S.cycles.device = 'CPU'; S.render.filepath = ' ' * 1000; S.render.filepath = '//'    # blanks first: old paths linger in the file otherwise
@@ -604,4 +634,4 @@ def export(folder):
 print(json.dumps(tris())); print(pins())
 if __name__ == '__main__' and 'render' in sys.argv:
     use_gpu(); here = os.path.dirname(os.path.abspath(__file__))
-    render(os.path.join(here, 'chassis.png'), False); render(os.path.join(here, 'truck.png'), True); export(here)
+    render(os.path.join(here, 'chassis.png'), False); render(os.path.join(here, 'truck.png'), True); render_parts(here); render_views(here); export(here)
