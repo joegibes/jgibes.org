@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NSPanel firmware preview · Home Assistant on the wall</title>
+<meta name="description" content="Try a custom interface for the SONOFF NSPanel-US. Dim a light, change the temperature and try both buttons in your browser.">
+<meta name="theme-color" content="#101410">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="demo.js"></script>
+</head>
+<body>
+<header id="top">
+<nav><a href="../">NSPanel</a><span>Firmware preview</span></nav>
+<div class="hero">
+<div class="intro">
+<h1>Home Assistant,<br><em>on the wall.</em></h1>
+<p>Custom firmware for the SONOFF NSPanel-US. Dim a light with a swipe, set the temperature, or start a scene by feel.</p>
+<div class="try"><a href="#panel">Try the panel <span aria-hidden="true">↗</span></a><button id="clock">Toggle clock</button></div>
+<p class="note">This is a browser preview. Nothing has run on a real panel yet.</p>
+</div>
+<figure id="panel">
+<div class="device">
+<canvas width="320" height="480" aria-label="Interactive panel with simulated lights, climate and scenes"></canvas>
+<div class="keys"><button class="key" aria-label="Toggle Arc, hold for Dusk"></button><button class="key" aria-label="Toggle Globe, hold for Sunrise"></button></div>
+</div>
+<figcaption><output aria-live="polite">Tap a tile or drag the slider</output><br>Device illustration · Simulated lights</figcaption>
+</figure>
+</div>
+</header>
+<main>
+<section class="touch">
+<div><h2>Right under<br>your finger.</h2>
+<p>Drag the slider and it follows your finger. Lift off and the panel sends a single brightness command to Home Assistant.</p>
+<p>Tap a tile and it changes immediately. If Home Assistant reports something different, the tile corrects itself.</p></div>
+<figure class="film crop"><video muted loop playsinline preload="none" poster="lights.webp" src="drag.mp4" aria-label="The Arc dimmer sliding down and back up"></video><button aria-label="Play or pause dimmer video">Play</button></figure>
+</section>
+<section class="buttons">
+<div class="pair" aria-hidden="true"><div><svg viewBox="0 0 48 48"><path d="M16 5h16l7 21H9zM24 26v16m-8 0h16M33 26v8"/></svg>Arc</div><div><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="14"/><path d="M24 32v10m-9 0h18"/></svg>Globe</div></div>
+<div><h2>Find the light<br>in the dark.</h2>
+<p>Both physical buttons are yours to assign. Give each a different action for a press and a hold.</p>
+<p>In the demo, press the left button for Arc or the right for Globe. Hold the left for Dusk. Hold the right to bring all the lights up.</p>
+<a href="#panel">Try both buttons ↑</a></div>
+</section>
+<section class="editor">
+<h2>Change your mind.<br><em>Keep the firmware.</em></h2>
+<p>Open Panel in Home Assistant to rearrange tiles, rename a light or give a button a new job. Preview the change without switching anything. Save it without flashing or restarting.</p>
+<figure class="film"><video muted loop playsinline preload="none" poster="edit.webp" src="edit.mp4" aria-label="Renaming Arc to Violet in the Panel editor and saving the change"></video><button aria-label="Play or pause editor video">Play</button></figure>
+<p class="note">Panel editor running on a PC with simulated devices. Undo an edit or restore an earlier save from Versions.</p>
+</section>
+<section class="end">
+<div><h2>After dark.</h2><p>The same dark Material 3 Expressive design runs through the controls and the editor. At night, the panel dims its colors and backlight. Leave it alone and a clock takes over, with the weather and indoor temperature.</p></div>
+<div><h2>A way back.</h2><p>In emulator tests, the panel automatically returned to the previous firmware after a bad update. That protection covers the main processor. Replacing the display’s original software is permanent.</p></div>
+</section>
+</main>
+<footer><p>Built with <a href="https://esphome.io/">ESPHome</a>, <a href="https://lvgl.io/">LVGL</a> and <a href="https://github.com/ptaru/nspanel-terminal">nspanel-terminal</a> by ptaru.</p><p>Not affiliated with SONOFF, Nextion or Home Assistant.</p><a href="#top">Back to top ↑</a></footer>
+</body></html>
