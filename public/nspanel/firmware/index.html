@@ -11,12 +11,12 @@
 </head>
 <body>
 <header id="top">
-<nav><a href="../">NSPanel</a><span>Firmware preview</span></nav>
+<nav><a href="../">NSPanel</a><span>Firmware preview</span><a href="#latency">Latency ↓</a></nav>
 <div class="hero">
 <div class="intro">
 <h1>Home Assistant,<br><em>on the wall.</em></h1>
 <p>Custom firmware for the SONOFF NSPanel-US. Dim a light with a swipe, set the temperature, or start a scene by feel.</p>
-<div class="try"><a href="#panel">Try the panel <span aria-hidden="true">↗</span></a><button id="clock">Toggle clock</button></div>
+<div class="try"><a href="#panel">Try the panel <span aria-hidden="true">↗</span></a><button data-edit="pages">Edit this panel</button></div>
 <p class="note">This is a browser preview. Nothing has run on a real panel yet.</p>
 </div>
 <figure id="panel">
@@ -24,34 +24,113 @@
 <canvas width="320" height="480" aria-label="Interactive panel with simulated lights, climate and scenes"></canvas>
 <div class="keys"><button class="key" aria-label="Toggle Arc, hold for Dusk"></button><button class="key" aria-label="Toggle Globe, hold for Sunrise"></button></div>
 </div>
-<figcaption><output aria-live="polite">Tap a tile or drag the slider</output><br>Device illustration · Simulated lights</figcaption>
+<figcaption><output aria-live="polite">Tap a tile or drag the slider</output><br>Device illustration · Simulated lights<br><button id="clock">Toggle clock</button><button id="miss" aria-pressed="false">Miss a reply</button></figcaption>
 </figure>
 </div>
 </header>
 <main>
+<section class="inside">
+<h2>More than<br> <em>a new face.</em></h2>
+<div>
+<p>Switch on Globe. Its dimmer is already under your thumb, above the light tiles. Drag it down and you can still see which other lights are on. There’s no trip to a separate brightness page and back.</p>
+<p>This is ESPHome with a custom interface. In a <a href="https://esphome.io/components/display/nextion/">typical Nextion setup</a>, a display file defines the pages. Here the panel’s main processor draws every control with LVGL. The display chip puts pixels on the glass and sends touches back.</p>
+<p>That’s why you can try the same interface here and in the Home Assistant editor. Both run the panel’s own drawing and touch code.</p>
+</div>
+</section>
 <section class="touch">
 <div><h2>Right under<br>your finger.</h2>
-<p>Drag the slider and it follows your finger. Lift off and the panel sends a single brightness command to Home Assistant.</p>
-<p>Tap a tile and it changes immediately. If Home Assistant reports something different, the tile corrects itself.</p></div>
+<p>Imagine you’re dimming a light when an automation turns it up. The panel remembers the incoming level, but the slider stays under your finger. You can fine-tune the brightness without fighting a jumping handle.</p>
+<p>Only the final level goes to Home Assistant, when you lift off. You can change your mind halfway through a drag without sending the bulb through every brightness in between.</p></div>
 <figure class="film crop"><video muted loop playsinline preload="none" poster="lights.webp" src="drag.mp4" aria-label="The Arc dimmer sliding down and back up"></video><button aria-label="Play or pause dimmer video">Play</button></figure>
+</section>
+<section class="feedback">
+<h2>What if the light<br> <em>doesn’t answer?</em></h2>
+<div><p>A tap changes the tile locally, before Home Assistant replies. If the light reports a different state, the tile corrects itself. If no confirmation arrives within eight seconds, the tile returns to the last known state.</p>
+<p>Try it here. We’ll drop the next light command in the simulation. Tap a light, watch the tile change, then watch it settle back. The room glow stays put.</p>
+<button class="action" id="test-miss">Try a missed reply ↑</button></div>
+</section>
+<section id="latency">
+<h2>How fast is a tap?</h2>
+<p>Under a stream of Home Assistant updates, the emulated ESP32 typically started sending the new picture in <strong>6.2–8.2 ms</strong>. That’s the time from receiving a touch packet to writing the first display bytes. The glass still has to show them.</p>
+<div class="results">
+<table>
+<caption>Touch packet → first display bytes</caption>
+<thead><tr><th>ESP32 emulator</th><th>Median</th><th>95th percentile</th></tr></thead>
+<tbody>
+<tr><th>Quiet</th><td>6.9–11.1 ms</td><td>19.0–40.6 ms</td></tr>
+<tr><th>Busy</th><td>6.2–8.2 ms</td><td>17.4–75.0 ms</td></tr>
+</tbody></table>
+<p class="note">Ranges across three QEMU runs per condition, 15 screen taps per run. Busy means 53.5–66.3 incoming brightness updates per second. Each run used the ESPHome main loop and a simulated network.</p>
+</div>
+<p>All 45 busy taps changed the tile and sent an action. The slower taps are where load showed up. In one run the median was 6.2 ms, but the 95th percentile reached 75 ms. That’s the kind of occasional hesitation we want to check on hardware.</p>
+<details><summary>How quickly did commands go out?</summary>
+<p>Across those busy runs, the median delay from receiving the touch event that triggers the action to writing the command to the network was <strong>2.0–2.9 ms</strong>. The 95th percentile ranged from 7.4 to 11.0 ms. That’s the panel’s part of the trip. Wi-Fi, Home Assistant and the bulb each take time after that.</p></details>
+<div class="display-test">
+<h3>How long does the display take?</h3>
+<p>We replayed recorded screen changes in a separate display emulator using the current pixel format. These times cover sending and drawing the update.</p>
+<dl>
+<div><dt>Press highlight</dt><dd>6.3 ms</dd></div>
+<div><dt>Slider step</dt><dd>8.2 ms</dd></div>
+<div><dt>Lights page</dt><dd>79.9 ms</dd></div>
+</dl>
+<p>Can it still catch a tap during a page change? The emulated display reported both press and release for all 40 simulated taps lasting 50 ms each. The slowest press report took 16 ms.</p>
+<p class="note">These tests measure different stages and workloads. Adding them won’t give finger-to-screen latency. A slider step updates only part of the screen, so its time can’t tell us the full-screen refresh rate.</p>
+</div>
+</section>
+<section class="speed">
+<div>
+<h2>Less work<br> <em>per redraw.</em></h2>
+<p>When a light changes, the panel can redraw just the affected parts of the screen. It packs those pixels into a smaller message for the display chip.</p>
+<p>We sped up that packing step. On the first Lights page it dropped from <strong>28 to 8 ms</strong> in the ESP32 emulator. A separate PC check compared 6,061 strips of pixels. Every one produced the same bytes as before.</p>
+</div>
+<figure class="timing">
+<h3>First Lights page</h3>
+<p>Drawing and packing · ESP32 emulator</p>
+<div class="measure">Before <strong>109 ms</strong></div><div class="track"><i></i></div>
+<div class="measure">After <strong>83 ms</strong></div><div class="track improved"><i></i></div>
+<figcaption>24% less processing time in this test. The comparison is with the earlier build of this firmware. It excludes the time to send and display the pixels.</figcaption>
+</figure>
+<details open><summary>What’s left to measure?</summary>
+<p>That still needs a fingertip and a physical panel. Drawing and sending pixels can overlap, so a faster draw won’t necessarily save the same amount of time on screen. We haven’t measured a speed advantage over stock firmware or other projects.</p>
+<p>The hardware targets are visible feedback in under 50 ms after a press, a new slider step in under 33 ms (about 30 updates per second) and a complete Lights page in under 150 ms.</p></details>
 </section>
 <section class="buttons">
 <div class="pair" aria-hidden="true"><div><svg viewBox="0 0 48 48"><path d="M16 5h16l7 21H9zM24 26v16m-8 0h16M33 26v8"/></svg>Arc</div><div><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="14"/><path d="M24 32v10m-9 0h18"/></svg>Globe</div></div>
 <div><h2>Find the light<br>in the dark.</h2>
 <p>Both physical buttons are yours to assign. Give each a different action for a press and a hold.</p>
-<p>In the demo, press the left button for Arc or the right for Globe. Hold the left for Dusk. Hold the right to bring all the lights up.</p>
+<p>In the starting layout, press the left button for Arc or the right for Globe. Hold the left for Dusk. Hold the right to bring all the lights up.</p>
 <a href="#panel">Try both buttons ↑</a></div>
 </section>
 <section class="editor">
 <h2>Change your mind.<br><em>Keep the firmware.</em></h2>
-<p>Open Panel in Home Assistant to rearrange tiles, rename a light or give a button a new job. Preview the change without switching anything. Save it without flashing or restarting.</p>
+<p>The layout lives in settings, separate from the firmware. Open Panel in Home Assistant’s sidebar, make a change and press Save. The panel can use the new layout without a flash or a restart.</p>
 <figure class="film"><video muted loop playsinline preload="none" poster="edit.webp" src="edit.mp4" aria-label="Renaming Arc to Violet in the Panel editor and saving the change"></video><button aria-label="Play or pause editor video">Play</button></figure>
-<p class="note">Panel editor running on a PC with simulated devices. Undo an edit or restore an earlier save from Versions.</p>
+<p class="note">A PC recording of the Panel editor. Watch the preview update as Arc becomes Violet.</p>
+<div class="workshop">
+<div><h3>Make it yours.</h3>
+<p>Try the editor with simulated devices. Tapping its preview shows what would happen without switching anything. Save, then choose <strong>Try on panel</strong> to use your layout above.</p>
+<p>Undo a change or load an earlier save from Versions. This demo keeps your edits only until you reload.</p></div>
+<div class="tasks">
+<button data-edit="pages"><strong>Rearrange the lights</strong><span>Open a tile to change its name or icon. Use the arrows to move it up or down.</span></button>
+<button data-edit="buttons"><strong>Give a button a new job</strong><span>Under the left button, change Hold to start Sunrise. Update the hint above the button, too.</span></button>
+<button data-edit="screen"><strong>Set the night shift</strong><span>Pick when the screen dims and adjust its brightness. Select Night to preview the colors.</span></button>
+</div>
+</div>
 </section>
 <section class="end">
 <div><h2>After dark.</h2><p>The same dark Material 3 Expressive design runs through the controls and the editor. At night, the panel dims its colors and backlight. Leave it alone and a clock takes over, with the weather and indoor temperature.</p></div>
-<div><h2>A way back.</h2><p>In emulator tests, the panel automatically returned to the previous firmware after a bad update. That protection covers the main processor. Replacing the display’s original software is permanent.</p></div>
+<div><h2>A way back.</h2><p>A panel can boot and still be impossible to update over Wi-Fi. <a href="https://esphome.io/components/safe_mode/">ESPHome’s default boot check</a> uses elapsed time. This build also checks the network, update service, Home Assistant interface and display activity before it keeps an update.</p><p>In emulator tests, even a build that started up but couldn’t accept another update rolled back automatically. This protects the main processor. Replacing the display’s original software is permanent.</p></div>
+</section>
+<section class="compare">
+<h2>Already using<br> <em>ESPHome?</em></h2>
+<div><p>If you use <a href="https://github.com/Blackymas/NSPanel_HA_Blueprint/blob/main/docs/blueprint.md">NSPanel HA Blueprint</a>, you can already assign entities, label hardware buttons and give a hold its own action. The difference here is how you put those pieces together.</p>
+<p>Instead of matching a numbered button slot to its position on the wall, move a tile and see it in place. Try the button in the preview to check which scene it would start. Save the whole layout together. If the new arrangement feels wrong, restore the old one from Versions.</p>
+<p>There’s a trade-off. Blueprint supports local relay fallback. This project leaves the relays unused. Its buttons control devices through Home Assistant, so they need that connection.</p>
+<button class="action" data-edit="buttons">Try the button editor</button></div>
 </section>
 </main>
+<dialog id="studio" aria-label="Try the Panel editor">
+<div><span>Simulated devices</span><button>Try on panel ↑</button></div>
+</dialog>
 <footer><p>Built with <a href="https://esphome.io/">ESPHome</a>, <a href="https://lvgl.io/">LVGL</a> and <a href="https://github.com/ptaru/nspanel-terminal">nspanel-terminal</a> by ptaru.</p><p>Not affiliated with SONOFF, Nextion or Home Assistant.</p><a href="#top">Back to top ↑</a></footer>
 </body></html>
