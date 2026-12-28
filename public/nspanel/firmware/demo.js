@@ -24,20 +24,22 @@ let ui, active, until=0, last=0, frameId;
 let current=layout, mode='heat', target='70';
 const miss=document.querySelector('#miss');
 let dropNext=false, missedId='', deadline=0;
-function arm(on){
-  dropNext=on;
-  miss.setAttribute('aria-pressed',String(on));
-  miss.textContent=on?'Cancel test':'Miss a reply';
-  status.value=on?'Tap a light to simulate no reply':'Tap a tile or drag the slider';
-}
-miss.onclick=()=>arm(!dropNext);
-document.querySelector('#test-miss').onclick=async()=>{
+miss.onclick=async()=>{
   await startOnce();
   const page=current.pages.findIndex(p=>p.type==='lights' && p.tiles?.length);
   if(missedId)return;
-  if(page<0){status.value='Add a light in the editor first'}
-  else {ui.rest(false);ui.page(page);animate();arm(true)}
-  document.querySelector('#panel').scrollIntoView({block:'center'});
+  if(page<0){status.value='Add a light in the editor first';return}
+  ui.rest(false);
+  ui.page(page);
+  animate();
+  // Simulate a tap on the first tile. Only the demo clock skips forward.
+  requestAnimationFrame(()=>{
+    dropNext=true;
+    ui.pointer(78,199,true);
+    ui.pointer(78,199,false);
+    for(const action of ui.actions()) handle(action);
+    dropNext=false;
+  });
 };
 let levels=[75,0,40,0,0,55], memory=[75,60,40,85,50,55];
 function setLight(i,n) {
@@ -52,10 +54,10 @@ function handle({name,data}) {
   const id=data.entity_id, i=lamps.findIndex(l=>l.entity===id);
   if(i>=0) {
     if(dropNext && !missedId && name.startsWith('homeassistant.turn_')){
-      arm(false);
+      dropNext=false;
       missedId=id;
       miss.disabled=true;
-      deadline=performance.now()+8000;
+      deadline=performance.now()+1050;
       return;
     }
     if(id===missedId){missedId='';miss.disabled=false}
@@ -79,13 +81,13 @@ function draw(t) {
   last=t;
   for(const action of ui.actions()) handle(action);
   if(missedId){
-    // Run the firmware's confirmation timer. Only the missing reply is simulated.
-    ui.clock(1118,3);
-    status.value='No reply · '+Math.max(0,Math.ceil((deadline-t)/1000))+'s';
-    if(t>=deadline+180){
+    status.value='No reply · waiting for confirmation';
+    if(t>=deadline){
+      ui.frame(ctx,8001);
+      ui.clock(1118,3);
       missedId='';
       miss.disabled=false;
-      status.value='Back to the last confirmed state';
+      status.value='Last confirmed state restored';
       until=t+500;
     }
   }
@@ -105,7 +107,7 @@ function applyLayout(next){
   if(error)return error;
   missedId='';
   miss.disabled=false;
-  arm(false);
+  dropNext=false;
   current=next;
   ui.rest(false);
   ui.page(0);
