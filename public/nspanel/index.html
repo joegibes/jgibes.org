@@ -112,8 +112,8 @@ tr.best th::after{content:"Recommended";display:block;color:var(--good);font-siz
 .steps li:has(input:checked) label{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
 .prog{display:flex;gap:1rem;align-items:center;color:var(--muted);font-size:.95rem}
 .prog button,.dlg button{background:none;border:1px solid var(--line2);border-radius:7px;padding:.35rem .75rem;cursor:pointer;font-size:.88rem}
-.board{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:2rem;margin:1.25rem 0;align-items:start}
-.board img{width:100%;border-radius:8px;display:block}
+.board{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:2rem;margin:1.25rem 0;align-items:start}
+.board img{width:100%;height:auto;border-radius:8px;display:block}
 .pins td:first-child,.pins th:first-child{width:9rem}
 .pins table{min-width:0}
 figcaption,.cap{color:var(--muted);font-size:.85rem;margin-top:.5rem}
@@ -146,7 +146,7 @@ footer li{margin-bottom:.35rem}footer ul{columns:2 20rem;padding-left:1.1rem}
  .answer{gap:1.4rem}
  .live{justify-self:center;width:100%;max-width:360px}
  .chain{grid-template-columns:1fr}.link{padding:.7rem 0}.link b{transform:rotate(90deg)}
- .board img{max-width:300px}
+ .board img{max-width:580px}
  dl{grid-template-columns:1fr;gap:.15rem}dd{margin-bottom:.8rem}
 }
 @media (max-width:640px){.top .wrap{gap:1rem}.toc{margin-left:0}.picker{display:flex;overflow-x:auto;margin-inline:-1.25rem;padding:4px 1.25rem .5rem}.pick{flex:0 0 5.6rem}}
@@ -162,7 +162,7 @@ footer li{margin-bottom:.35rem}footer ul{columns:2 20rem;padding-left:1.1rem}
 <p class="lead" style="margin-top:1.25rem">The SONOFF NSPanel is a wall switch with a 3.5-inch touchscreen. I wanted to know whether I could throw out its interface, design my own, and run it from Home Assistant. Researched in December 2026, before opening the panel.</p>
 <div class="answer">
 <div><h3>Yes, it can be done</h3><p>A new open-source project swaps the screen's firmware for one that shows whatever the panel's main chip draws. The whole interface becomes text files.</p></div>
-<div><h3>The test firmware builds</h3><p>Touch interface, Home Assistant, relays, buttons and sensor compile together, using 64% of the app space. It hasn't run on a panel yet.</p></div>
+<div><h3>The firmware is written</h3><p>It works on a PC and in an emulator, but hasn't run on a real panel yet. <a href="firmware/">Try it in your browser</a>, or see <a href="#steps">how it gets installed</a>.</p></div>
 <div><h3>The US model is the risk</h3><p>The author only owns the European one. One other person has reported it working on a US panel. Mature firmware is the fallback.</p></div>
 </div>
 </section>
@@ -186,7 +186,7 @@ footer li{margin-bottom:.35rem}footer ul{columns:2 20rem;padding-left:1.1rem}
 <div class="chain">
 <div class="node"><h3>Home Assistant</h3><p>Knows every light and sensor. Sends changes to the panel and carries out its taps.</p></div>
 <div class="link"><b aria-hidden="true">⇄</b>Wi-Fi<br>ESPHome API</div>
-<div class="node"><h3>ESP32, the main chip</h3><p>Runs ESPHome. Draws the interface with LVGL. Owns the two buttons and two relays, so they work with the network down.</p></div>
+<div class="node"><h3>ESP32, the main chip</h3><p>Runs ESPHome. Draws the interface with LVGL. Reads touches and the two buttons, and passes them to Home Assistant. The relays stay unused.</p></div>
 <div class="link"><b aria-hidden="true">⇄</b>4 Mbaud serial<br>pixels and touch</div>
 <div class="node"><h3>Nextion display</h3><p>Its stock firmware only shows pages made in a Windows editor. The replacement just puts pixels on the glass and reports touches.</p></div>
 </div>
@@ -209,24 +209,32 @@ footer li{margin-bottom:.35rem}footer ul{columns:2 20rem;padding-left:1.1rem}
 
 <section id="steps" tabindex="-1">
 <h2>Step by step</h2>
-<p class="lead">The order matters: prove the hardware with mature firmware first, so that if the custom screen misbehaves there's a known-good setup to return to. Ticks are saved in this browser.</p>
+<p class="lead">Open it once, flash it on a desk, mount it, and do the rest over Wi-Fi. Nothing has been flashed yet: this is the plan, checked against the tools and two US install guides. Ticks are saved in this browser.</p>
 <div class="prog"><span id="prog"></span><button id="reset" type="button">Clear ticks</button></div>
-<div class="note"><h3>Mains voltage</h3><p>Never connect the USB adapter while the panel is on mains power. Do all flashing on a desk with the front detached from the wall half. Switch off the breaker and test for voltage before touching the wiring.</p></div>
+<div class="note"><h3>Never mix mains with an open panel or the USB adapter</h3><p>Steps 2 to 7 happen on a desk, with the panel off the wall. If anything looks different from what's written here, stop.</p></div>
 <ol class="steps" id="steplist">
-<li><input type="checkbox" id="s1"><label for="s1">Check the wall box</label><div class="body"><p>Plan on hot and neutral in the box; the maker's wiring diagram shows both. The panel is 120 × 74 mm with 83.5 mm screw spacing, the US single-gang pattern. Look for enough depth for its rear housing.</p><p>If this switch feeds smart bulbs, or sits on a dimmer circuit, don't run that load through the relays. They only switch on and off, and cutting power takes smart bulbs offline. Leave the relays unused and let the buttons call Home Assistant.</p></div></li>
-<li><input type="checkbox" id="s2"><label for="s2">Get the tools</label><div class="body"><p>A USB-to-serial adapter set to <strong>3.3 V</strong> (5 V can kill the board), five jumper wires and a small screwdriver. One person's US panel failed at 6% until they changed adapters, so avoid the cheapest one.</p></div></li>
-<li><input type="checkbox" id="s3"><label for="s3">Open it and connect the serial pins</label><div class="body">
-<div class="board"><figure><img src="img/us-board.jpg" width="719" height="958" loading="lazy" alt="US NSPanel circuit board with jumper wires on the 3V3, TX, RX, GND and IO0 pins, next to a USB serial adapter"><figcaption>US board. Photo from <a href="https://github.com/edwardtfn/NSPanel-Easy/blob/main/docs/install.md">NSPanel Easy</a>, MIT licence.</figcaption></figure>
-<div class="pins"><table><thead><tr><th>Panel pin</th><th>Goes to</th></tr></thead><tbody><tr><td>3V3</td><td>Adapter 3.3 V</td></tr><tr><td>TX</td><td>Adapter RX</td></tr><tr><td>RX</td><td>Adapter TX</td></tr><tr><td>GND</td><td>Adapter GND</td></tr><tr><td>IO0</td><td>GND, before power, to enter flashing mode</td></tr></tbody></table>
-<p style="margin-top:1rem">The pins joining the front to the wall half bend easily. Pull straight.</p></div></div></div></li>
-<li><input type="checkbox" id="s4"><label for="s4">Back up the original firmware</label><div class="body"><p>This is the only chance. The backup holds the panel's unique cloud credentials, so keep it private. The connection message also shows the chip revision: the custom firmware expects 3.0 or newer.</p><pre><code>pip install esptool
-esptool --port COM3 read-flash 0 0x400000 nspanel_stock.bin
-esptool --port COM3 verify-flash 0 nspanel_stock.bin</code></pre><p>The screen's own firmware can't be read back, so that half has no backup.</p></div></li>
-<li><input type="checkbox" id="s5"><label for="s5">Flash NSPanel Easy first</label><div class="body"><p>Follow its <a href="https://edwardtfn.github.io/NSPanel-Easy/">install guide</a>. Upload its small Blank screen file, then its US file. Blank goes first because stock screens ship in a mode that makes larger uploads difficult.</p><p>Now test everything: touch in all four corners, both buttons, both relays, Wi-Fi strength at the wall.</p></div></li>
-<li><input type="checkbox" id="s6"><label for="s6">Connect it to Home Assistant</label><div class="body"><p>It should appear under Settings, Devices &amp; services, ESPHome. In the device's options, turn on <strong>Allow the device to perform Home Assistant actions</strong>. Without it, taps do nothing.</p></div></li>
-<li><input type="checkbox" id="s7"><label for="s7">Install the custom firmware over Wi-Fi</label><div class="body"><p>Build on a PC; the compile is about 1,500 files, which is slow on a Raspberry Pi. On Windows use PowerShell, because the ESP-IDF installer failed for me in Git Bash.</p><pre><code>esphome run nspanel.yaml --device nspanel.local</code></pre><p>Set <code>reboot_timeout: 0s</code> under <code>api:</code>. By default ESPHome restarts after 15 minutes without Home Assistant, which is wrong for a light switch.</p></div></li>
-<li><input type="checkbox" id="s8"><label for="s8">Replace the screen's firmware</label><div class="body"><p>Copy <code>terminal-us.tft</code> to <code>/config/www/</code> on Home Assistant, set <code>tft_url</code> to its plain <code>http://</code> address, and call the panel's <code>upload_tft</code> action. The file is only 265 KB. Don't cut the power while it runs.</p><p>"System data ERROR!" on the screen means an incomplete upload. NSPanel Easy's guide says a later complete upload clears it.</p></div></li>
-<li><input type="checkbox" id="s9"><label for="s9">Build the chosen design, then mount it</label><div class="body"><p>Every later change goes over Wi-Fi. Before mounting, unplug Home Assistant and confirm the physical buttons still do their job.</p></div></li>
+<li><input type="checkbox" id="p1"><label for="p1">1. Get ready</label><div class="body"><p>You need a USB-to-serial adapter that runs at <strong>3.3 V</strong>, a 5-pin 2.54 mm header strip, five female-to-female jumper wires and a thin plastic pry tool. On the PC, install <a href="https://docs.astral.sh/uv/">uv</a>, which fetches the flashing tools.</p><p>The panel needs a 2.4 GHz Wi-Fi network that Home Assistant and the PC can both reach.</p></div></li>
+<li><input type="checkbox" id="p2"><label for="p2">2. Open the panel on a desk</label><div class="body"><p>No mains, nothing in its terminals. Lever the front off the back and pull it away straight, because the pins between them bend. Lay the front face down. Keep wires off the metal plate behind the board.</p></div></li>
+<li><input type="checkbox" id="p3"><label for="p3">3. Connect five wires, with USB unplugged</label><div class="body"><div class="board"><figure><img src="img/us-pins.webp" width="580" height="440" loading="lazy" alt="Back of the US NSPanel's front half. The J1 row, left of the metal can, reads IO0, GND, RX, TX, 3V3 from top to bottom. Below it is a small 2 by 4 pin header, with pads marked GND and 5VA under it."><figcaption>J1 is left of the metal can. Photo from <a href="https://github.com/bruestel/ohpanel/blob/0f57e6da02062db863d033757b49ad2fda61f025/docs/install-nspanel.md">OHPanel</a>, Apache 2.0.</figcaption></figure>
+<div class="pins"><p>Set the adapter to 3.3 V. Push the header strip into the five J1 holes, then connect:</p><table><thead><tr><th>Panel, J1</th><th>Goes to</th></tr></thead><tbody><tr><td>GND</td><td>Adapter GND</td></tr><tr><td>RX</td><td>Adapter TX</td></tr><tr><td>TX</td><td>Adapter RX</td></tr><tr><td>3V3</td><td>Adapter 3.3 V</td></tr><tr><td>IO0</td><td>The panel's own ground: the corner pin of the 2 × 4 header, right above the pad marked GND</td></tr></tbody></table>
+<p style="margin-top:1rem"><strong>Keep IO0 away from 5VA</strong>, the pad next to that GND. This <a href="https://github.com/bruestel/ohpanel/blob/0f57e6da02062db863d033757b49ad2fda61f025/docs/images/nspanel-us-open-wired.jpg">photo of a wired board</a> shows where it goes.</p></div></div></div></li>
+<li><input type="checkbox" id="p4"><label for="p4">4. Plug in USB last, and check the chip</label><div class="body"><p>Use your adapter's port from Device Manager instead of <code>COM5</code>. These two commands only read.</p><pre><code>uvx esptool --chip esp32 --port COM5 --after no-reset flash-id
+uvx --from esptool espefuse --chip esp32 --port COM5 summary</code></pre><p>Go on only if it says revision <strong>v3.0 or newer</strong>, flash size <strong>4MB</strong>, <code>FLASH_CRYPT_CNT</code> 0, and <code>ABS_DONE_0</code> and <code>ABS_DONE_1</code> False.</p><p>"Failed to connect"? Unplug USB, check the IO0 wire, plug in again.</p></div></li>
+<li><input type="checkbox" id="p5"><label for="p5">5. Back up the original firmware, twice</label><div class="body"><pre><code>mkdir ~\nspanel-private; cd ~\nspanel-private
+uvx esptool --chip esp32 --port COM5 --baud 460800 --after no-reset read-flash 0 0x400000 nspanel-stock-1.bin
+uvx esptool --chip esp32 --port COM5 --baud 460800 --after no-reset read-flash 0 0x400000 nspanel-stock-2.bin
+Get-FileHash nspanel-stock-*.bin</code></pre><p>The two hashes must match, and each file must be 4,194,304 bytes. Keep them private: they hold the panel's identity. Then make the final build.</p></div></li>
+<li><input type="checkbox" id="p6"><label for="p6">6. Write the setup firmware</label><div class="body"><p>Put the real file name in the first line.</p><pre><code>$setup = "C:\nsp\out\setup-XXXXXXXX.factory.bin"
+uvx esptool --chip esp32 --port COM5 --after no-reset erase-flash
+uvx esptool --chip esp32 --port COM5 --baud 460800 --after no-reset write-flash 0x0 $setup
+uvx esptool --chip esp32 --port COM5 --after no-reset verify-flash 0x0 $setup</code></pre><p>It must end with <strong>Verification successful</strong>. Ignore the screen for now.</p></div></li>
+<li><input type="checkbox" id="p7"><label for="p7">7. Unplug USB, remove every wire, close the front</label><div class="body"><p>That includes the IO0 wire and the header strip. With IO0 still grounded, the panel never starts.</p></div></li>
+<li><input type="checkbox" id="p8"><label for="p8">8. Mount it</label><div class="body"><p>Breaker off, and check that every wire in the box is dead. Connect only live and neutral, following the diagram in the panel's manual, and leave both switched outputs empty. Cap spare wires, close it up, then turn the breaker on.</p></div></li>
+<li><input type="checkbox" id="p9"><label for="p9">9. Send the setup firmware again, over Wi-Fi</label><div class="body"><p>From the project folder. This proves updates work before the screen is touched. If the name isn't found, use the panel's IP address.</p><pre><code>uv run --with esphome==2026.11.3 python firmware/deploy.py --host nspanel.local --bin C:\nsp\out\setup-XXXXXXXX.ota.bin</code></pre><p>It must end with <strong>CONFIRMED on slot=app1</strong>. If not, stop here.</p></div></li>
+<li><input type="checkbox" id="p10"><label for="p10">10. Replace the screen's firmware</label><div class="body"><p><strong>This can't be undone.</strong> The screen's original design can't be backed up.</p><pre><code>uv run --with aioesphomeapi --with pyyaml python firmware/display_install.py nspanel.local status
+uv run --with aioesphomeapi --with pyyaml python firmware/display_install.py nspanel.local install terminal-us.tft</code></pre><p>Run the second only if the first shows <code>file_ok</code>, <code>display_known</code> and <code>confirmed</code> True, and <code>busy</code> False. It should take about a minute. Leave the power on.</p><p>"System data ERROR!" means the write was cut short. Leave it alone for 5 minutes; it tries again by itself.</p></div></li>
+<li><input type="checkbox" id="p11"><label for="p11">11. Send the everyday firmware</label><div class="body"><pre><code>uv run --with esphome==2026.11.3 python firmware/deploy.py --host nspanel.local</code></pre><p>Wait for <strong>CONFIRMED</strong>. Then try the picture, touch in all four corners, and both buttons.</p></div></li>
+<li><input type="checkbox" id="p12"><label for="p12">12. Connect Home Assistant</label><div class="body"><p>In Settings, Devices &amp; services, add the panel under ESPHome and paste its encryption key. Then open its options and turn on <strong>Allow the device to perform Home Assistant actions</strong>. Until then, taps do nothing.</p><p>Add the Panel page to the sidebar, restart Home Assistant once, and choose your tiles. From here on, everything goes over Wi-Fi.</p></div></li>
 </ol>
 </section>
 
@@ -245,10 +253,10 @@ esptool --port COM3 verify-flash 0 nspanel_stock.bin</code></pre><p>The screen's
 </section>
 
 <section id="questions" tabindex="-1">
-<h2>Still to decide</h2>
+<h2>What's decided</h2>
 <div class="two">
-<div><h3>About the wall</h3><ul><li>Which room, and what does that switch control now?</li><li>Is there a neutral wire, and room in the box?</li><li>Should the relays switch real wiring, or stay unused?</li></ul></div>
-<div><h3>About the screen</h3><ul><li>One design, or an idle face from one and controls from another?</li><li>Is it for one room or the whole house?</li><li>What should each physical button do on tap and on hold?</li><li>Should it go dark at night, or wake when someone walks by?</li></ul></div>
+<div><h3>Settled</h3><ul><li>One interface in Material 3 Expressive, dark only</li><li>The two buttons control smart devices; the relays stay unused</li><li>Tiles, buttons and brightness change from a page in Home Assistant, without flashing</li><li>Dragging a slider moves it at once; the light changes when you let go</li></ul></div>
+<div><h3>Only the real panel can tell</h3><ul><li>Whether it feels as quick as it does in the emulator</li><li>Whether the board can run its flash at the faster 80 MHz</li><li>How long an update over Wi-Fi takes</li></ul></div>
 </div>
 </section>
 </main>
@@ -300,7 +308,7 @@ document.querySelectorAll('.hw').forEach((b,n)=>{let t,held;const press=h=>$('fr
   b.onpointerup=()=>{if(!b.classList.contains('down'))return;up();if(!held)press(false)};
   b.onpointercancel=up;b.onclick=e=>{if(e.detail===0)press(false)};b.oncontextmenu=e=>e.preventDefault()});
 /* checklist */
-const KEY='nspanel-steps',boxes=[...document.querySelectorAll('#steplist input')];
+const KEY='nspanel-steps-2',boxes=[...document.querySelectorAll('#steplist input')];
 let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
 const prog=()=>{$('prog').textContent=`${boxes.filter(b=>b.checked).length} of ${boxes.length} done`;try{localStorage.setItem(KEY,JSON.stringify(boxes.filter(b=>b.checked).map(b=>b.id)))}catch{}};
 boxes.forEach(b=>{b.checked=saved.includes(b.id);b.onchange=prog});prog();
