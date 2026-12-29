@@ -150,6 +150,7 @@ footer li{margin-bottom:.35rem}footer ul{columns:2 20rem;padding-left:1.1rem}
  dl{grid-template-columns:1fr;gap:.15rem}dd{margin-bottom:.8rem}
 }
 @media (max-width:640px){.top .wrap{gap:1rem}.toc{margin-left:0}.picker{display:flex;overflow-x:auto;margin-inline:-1.25rem;padding:4px 1.25rem .5rem}.pick{flex:0 0 5.6rem}}
+.steps .body ol{margin:.35rem 0 0;padding-left:1.3rem}.steps .body ol li{margin-bottom:.6rem;max-width:66ch}
 </style>
 </head>
 <body>
@@ -234,7 +235,15 @@ uvx esptool --chip esp32 --port COM5 --after no-reset verify-flash 0x0 $setup</c
 <li><input type="checkbox" id="p10"><label for="p10">10. Replace the screen's firmware</label><div class="body"><p><strong>This can't be undone.</strong> The screen's original design can't be backed up.</p><pre><code>uv run --with aioesphomeapi --with pyyaml python firmware/display_install.py nspanel.local status
 uv run --with aioesphomeapi --with pyyaml python firmware/display_install.py nspanel.local install terminal-us.tft</code></pre><p>Run the second only if the first shows <code>file_ok</code>, <code>display_known</code> and <code>confirmed</code> True, and <code>busy</code> False. It should take about a minute. Leave the power on.</p><p>"System data ERROR!" means the write was cut short. Leave it alone for 5 minutes; it tries again by itself.</p></div></li>
 <li><input type="checkbox" id="p11"><label for="p11">11. Send the everyday firmware</label><div class="body"><pre><code>uv run --with esphome==2026.11.3 python firmware/deploy.py --host nspanel.local</code></pre><p>Wait for <strong>CONFIRMED</strong>. Then try the picture, touch in all four corners, and both buttons.</p></div></li>
-<li><input type="checkbox" id="p12"><label for="p12">12. Connect Home Assistant</label><div class="body"><p>In Settings, Devices &amp; services, add the panel under ESPHome and paste its encryption key. Then open its options and turn on <strong>Allow the device to perform Home Assistant actions</strong>. Until then, taps do nothing.</p><p>Add the Panel page to the sidebar, restart Home Assistant once, and choose your tiles. From here on, everything goes over Wi-Fi.</p></div></li>
+<li><input type="checkbox" id="p12"><label for="p12">12. Connect Home Assistant</label><div class="body"><ol>
+<li>On the PC, copy the panel's encryption key. This puts it on the clipboard without showing it:<pre><code>((Select-String '^api_encryption_key:' C:\nsp\secrets.yaml).Line -split ':\s*',2)[1].Trim('"'' ') | Set-Clipboard</code></pre></li>
+<li>In Home Assistant, open <strong>Settings → Devices &amp; services</strong>. NSPanel should be waiting under Discovered: press <strong>Add</strong>. If it isn't there, choose Add integration → ESPHome and enter <code>nspanel.local</code>, port 6053.</li>
+<li>Paste the key when it asks, and finish.</li>
+<li>Open <strong>ESPHome</strong> on the same page, press the gear next to NSPanel, turn on <strong>Allow the device to perform Home Assistant actions</strong>, and submit. Until then, the panel shows everything but switches nothing.</li>
+<li>Ask Claude to load the starting layout. The tiles appear on the wall within a few seconds.</li>
+<li>Tap one light, drag its slider, and press both buttons. Check that the real lights follow.</li>
+<li>Open <strong>Panel</strong> in the sidebar to change tiles, buttons or brightness. Not in the sidebar? Restart Home Assistant once.</li>
+</ol></div></li>
 </ol>
 </section>
 
